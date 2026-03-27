@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PrisonerManagementPanel.Utils;
@@ -49,6 +50,77 @@ public static class GeneAllocator
         }
     }
 
+    // 指定 基因提取器 执行任务
+    public static bool ExecuteGeneExtractionByPawns()
+    {
+        if (Find.CurrentMap == null)
+        {
+            return false;
+        }
+        
+        if (!GeneExtractionStorage.Instance.IsOpen() || !CanStart())
+        {
+            return false;
+        }
+        
+        // 查找当前地图中的基因提取器
+        var geneExtractors = Find.CurrentMap.listerBuildings.AllBuildingsColonistOfClass<Building_GeneExtractor>()
+            .Where(extractor => !extractor.Working && extractor.PowerOn && extractor.SelectedPawn == null)
+            .ToList();
+
+        if (!geneExtractors.Any())
+        {
+            return false;
+        }
+
+        var prisoners = Find.CurrentMap.mapPawns.PrisonersOfColony
+            .Where(pawn => pawn.Spawned && pawn.IsPrisonerOfColony);
+
+        if (!prisoners.Any())
+        {
+            return false;
+        }
+        
+        // 未通过检测的pawns数量
+        int pawnIds = 0;
+
+        // 遍历每个囚犯，为囚犯寻找可用的提取器
+        foreach (var prisoner in prisoners)
+        {
+            if (!HasGene(prisoner) || 
+                prisoner.health.hediffSet.HasHediff(HediffDefOf.XenogermReplicating))
+            {
+                pawnIds += 1;
+                continue;
+            }
+
+            // 查找可以接受这个囚犯的提取器
+            foreach (var extractor in geneExtractors)
+            {
+                if (extractor.CanAcceptPawn(prisoner).Accepted)
+                {
+                    extractor.SelectedPawn = prisoner;
+                    geneExtractors.Remove(extractor); // 已使用的提取器移除，避免重复分配
+                    break; // 一个囚犯只使用一个提取器
+                }
+            }
+
+            // 如果所有提取器都被使用了，提前结束
+            if (!geneExtractors.Any())
+            {
+                break;
+            }
+        }
+        
+        // 如果未通过检测的囚犯数量等于 prisoner.Count, 则返回 false
+        if (pawnIds == prisoners.ToList().Count)
+        {
+            return false;
+        }
+
+        return true;
+    }
+    
     private static bool HasGene(Pawn pawn)
     {
         return GeneUtils.HasAnyGeneFromList(pawn, GeneExtractionStorage.Instance.GetSelectedGenes());

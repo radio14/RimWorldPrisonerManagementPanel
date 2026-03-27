@@ -88,46 +88,11 @@ namespace PrisonerManagementPanel.ColumnWorker
                     option = new FloatMenuOption(mode.LabelCap, () =>
                     {
                         pawn.guest.SetExclusiveInteraction(mode);
-                        InteractionModeChanged(mode, pawn);
+                        PrisonerInteractionUtils.InteractionModeChanged(mode, pawn);
                     }),
                     payload = mode
                 };
             }
-        }
-
-        // 互动模式切换
-        private void InteractionModeChanged(PrisonerInteractionModeDef newMode, Pawn pawn)
-        {
-            if (newMode == PrisonerInteractionModeDefOf.Enslave && pawn.MapHeld != null &&
-                !ColonyHasAnyWardenCapableOfEnslavement(pawn.MapHeld))
-                Messages.Message("MessageNoWardenCapableOfEnslavement".Translate(), pawn,
-                    MessageTypeDefOf.CautionInput);
-
-            if (newMode == PrisonerInteractionModeDefOf.Convert && pawn.guest.ideoForConversion == null)
-                pawn.guest.ideoForConversion = Faction.OfPlayer.ideos.PrimaryIdeo;
-
-            if (newMode == PrisonerInteractionModeDefOf.Execution && pawn.MapHeld != null &&
-                !ColonyHasAnyWardenCapableOfViolence(pawn.MapHeld))
-                Messages.Message("MessageCantDoExecutionBecauseNoWardenCapableOfViolence".Translate(), pawn,
-                    MessageTypeDefOf.CautionInput);
-        }
-
-        private bool ColonyHasAnyWardenCapableOfEnslavement(Map map)
-        {
-            foreach (var p in map.mapPawns.FreeColonistsSpawned)
-                if (p.workSettings.WorkIsActive(WorkTypeDefOf.Warden) &&
-                    new HistoryEvent(HistoryEventDefOf.EnslavedPrisoner, p.Named(HistoryEventArgsNames.Doer))
-                        .DoerWillingToDo())
-                    return true;
-            return false;
-        }
-
-        private bool ColonyHasAnyWardenCapableOfViolence(Map map)
-        {
-            foreach (var p in map.mapPawns.FreeColonistsSpawned)
-                if (p.workSettings.WorkIsActive(WorkTypeDefOf.Warden) && !p.WorkTagIsDisabled(WorkTags.Violent))
-                    return true;
-            return false;
         }
     }
 }

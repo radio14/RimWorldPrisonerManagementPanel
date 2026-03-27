@@ -39,4 +39,39 @@ public static class PrisonerInteractionUtils
                !pawn.everLostEgo;
     }
     
+    // 互动模式切换
+    public static void InteractionModeChanged(PrisonerInteractionModeDef newMode, Pawn pawn)
+    {
+        if (newMode == PrisonerInteractionModeDefOf.Enslave && pawn.MapHeld != null &&
+            !ColonyHasAnyWardenCapableOfEnslavement(pawn.MapHeld))
+            Messages.Message("MessageNoWardenCapableOfEnslavement".Translate(), pawn,
+                MessageTypeDefOf.CautionInput);
+
+        if (newMode == PrisonerInteractionModeDefOf.Convert && pawn.guest.ideoForConversion == null)
+            pawn.guest.ideoForConversion = Faction.OfPlayer.ideos.PrimaryIdeo;
+
+        if (newMode == PrisonerInteractionModeDefOf.Execution && pawn.MapHeld != null &&
+            !ColonyHasAnyWardenCapableOfViolence(pawn.MapHeld))
+            Messages.Message("MessageCantDoExecutionBecauseNoWardenCapableOfViolence".Translate(), pawn,
+                MessageTypeDefOf.CautionInput);
+    }
+    
+    private static bool ColonyHasAnyWardenCapableOfEnslavement(Map map)
+    {
+        foreach (var p in map.mapPawns.FreeColonistsSpawned)
+            if (p.workSettings.WorkIsActive(WorkTypeDefOf.Warden) &&
+                new HistoryEvent(HistoryEventDefOf.EnslavedPrisoner, p.Named(HistoryEventArgsNames.Doer))
+                    .DoerWillingToDo())
+                return true;
+        return false;
+    }
+
+    private static bool ColonyHasAnyWardenCapableOfViolence(Map map)
+    {
+        foreach (var p in map.mapPawns.FreeColonistsSpawned)
+            if (p.workSettings.WorkIsActive(WorkTypeDefOf.Warden) && !p.WorkTagIsDisabled(WorkTags.Violent))
+                return true;
+        return false;
+    }
+    
 }

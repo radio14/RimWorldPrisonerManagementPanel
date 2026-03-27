@@ -1,5 +1,6 @@
 using HarmonyLib;
 using PrisonerManagementPanel.ColumnWorker;
+using PrisonerManagementPanel.GeneExtraction;
 using PrisonerManagementPanel.PrisonerInteraction;
 using PrisonerManagementPanel.Surgery;
 using PrisonerManagementPanel.Utils;
@@ -47,6 +48,9 @@ public static class SetGuestStatus_Patch
 
                 // 设置默认互动模式
                 PrisonerInteractionSettingStorage.Instance.SetPrisonerInteractionModeForPawn(pawnField);
+                
+                // 重置基因提取时间
+                GeneExtractionScheduler_CheckInterval.Reset();
             }
         }
     }

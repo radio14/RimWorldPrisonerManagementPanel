@@ -84,6 +84,12 @@ public class Dialog_ManageGeneExtract : Window
         filteredSelectedGenes = new List<GeneDef>(selectedGenes);
     }
 
+    public override void PreClose()
+    {
+        base.PreClose();
+        GeneExtractionScheduler_CheckInterval.Reset();
+    }
+
     public override void DoWindowContents(Rect inRect)
     {
         Text.Font = GameFont.Medium;

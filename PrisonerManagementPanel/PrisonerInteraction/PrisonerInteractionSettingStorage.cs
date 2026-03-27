@@ -205,6 +205,7 @@ public class PrisonerInteractionSettingStorage : GameComponent
         if (mode != null && PrisonerInteractionUtils.CanUse(pawn, mode))
         {
             pawn.guest.SetExclusiveInteraction(mode);
+            PrisonerInteractionUtils.InteractionModeChanged(mode, pawn);
         }
     }
 

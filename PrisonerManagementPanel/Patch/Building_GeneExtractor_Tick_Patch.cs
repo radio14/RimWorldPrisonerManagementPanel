@@ -9,15 +9,16 @@ namespace PrisonerManagementPanel.Patch;
 [HarmonyPatch(typeof(Building_GeneExtractor), "Tick")]
 public static class Building_GeneExtractor_Tick_Patch
 {
-    public static void Postfix(Building_GeneExtractor __instance)
-    {
-        if (!HarmonyUtils.HarmonyDetected())
-        {
-            return;
-        }
-        if (!__instance.Working && __instance.PowerOn && __instance.SelectedPawn == null)
-        {
-            GeneAllocator.ExecuteGeneExtraction();
-        }
-    }
+    // private const int CheckInterval = 600;
+    //
+    // public static void Postfix(Building_GeneExtractor __instance)
+    // {
+    //     Log.Message($"[PrisonerManagementPanel] Building_GeneExtractor_Tick_Patch Postfix");
+    //
+    //     if (__instance.IsHashIntervalTick(CheckInterval) && !__instance.Working && __instance.PowerOn && __instance.SelectedPawn == null)
+    //     {
+    //         Log.Message($"[PrisonerManagementPanel] Building_GeneExtractor_Tick_Patch Postfix 执行基因提取任务");
+    //         GeneAllocator.ExecuteGeneExtraction();
+    //     }
+    // }
 }

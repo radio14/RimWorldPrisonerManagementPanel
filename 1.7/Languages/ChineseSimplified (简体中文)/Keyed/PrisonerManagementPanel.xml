@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <ManageSurgeryPolicies>管理手术方案</ManageSurgeryPolicies>
+    <SurgeryPolicy_TitleKey>手术方案</SurgeryPolicy_TitleKey>
+    <SurgeryPolicy_TipKey>创建和管理方案模板，以控制囚犯采取的手术清单。</SurgeryPolicy_TipKey>
+    <SurgeryPolicy_Info>为囚犯指派手术方案：创建新方案或选择现有方案。\n手术方案是一次性操作。指派后，囚犯将按方案进行手术。\n手术完成后，方案标记保留，但不会重复执行，除非方案本身被修改。\n特殊方案：\n【无方案】：不安排任何手术。\n【清除所有手术】：移除该囚犯手术清单中的所有待执行手术。不影响当前正在进行的手术。</SurgeryPolicy_Info>
+    <SurgeryPolicy_ClearPolicy>清空所有手术</SurgeryPolicy_ClearPolicy>
+    <SurgeryPolicy_NonePolicy_Info>此方案为系统预设方案，不安排任何手术</SurgeryPolicy_NonePolicy_Info>
+    <SurgeryPolicy_ClearPolicy_Info>此方案为系统预设方案，移除该囚犯手术清单中的所有待执行手术。不影响当前正在进行的手术。</SurgeryPolicy_ClearPolicy_Info>
+    <SurgeryPolicy_Delete_Report>不能删除系统预设的手术方案</SurgeryPolicy_Delete_Report>
+    <SurgeryPolicy_WhenUseDelete_Report>该手术方案正在使用中，请先将所有使用此方案的人物取消使用: {0}
+    </SurgeryPolicy_WhenUseDelete_Report>
+    <SurgeryPolicy_Delete_Default_Report>不能删除默认手术方案</SurgeryPolicy_Delete_Default_Report>
+    <SurgeryPolicy_Selected>已选择的配方</SurgeryPolicy_Selected>
+    <SurgeryPolicy_List_Expand>展开</SurgeryPolicy_List_Expand>
+    <SurgeryPolicy_List_Collapse>收起</SurgeryPolicy_List_Collapse>
+    <!-- 手术模式翻译 -->
+    <SurgeryApplyMode_ApplyModeSelection_Title>选择手术应用模式</SurgeryApplyMode_ApplyModeSelection_Title>
+    <SurgeryApplyMode_ReplaceAll_Label>完全更新</SurgeryApplyMode_ReplaceAll_Label>
+    <SurgeryApplyMode_Append_Label>追加</SurgeryApplyMode_Append_Label>
+    <SurgeryApplyMode_PartialUpdate_Label>部分更新</SurgeryApplyMode_PartialUpdate_Label>
+    <SurgeryApplyMode_Unknown_Label>未知模式</SurgeryApplyMode_Unknown_Label>
+    <!-- 手术模式提示翻译 -->
+    <SurgeryApplyMode_ReplaceAll_Tip>清空当前人物所有手术，并完全替换为方案中的手术。</SurgeryApplyMode_ReplaceAll_Tip>
+    <SurgeryApplyMode_Append_Tip>保留当前手术，并添加方案中的手术。</SurgeryApplyMode_Append_Tip>
+    <SurgeryApplyMode_PartialUpdate_Tip>仅添加不存在的手术。</SurgeryApplyMode_PartialUpdate_Tip>
+    <SurgeryApplyMode_Unknown_Tip>遇到了一些错误，未知模式</SurgeryApplyMode_Unknown_Tip>
+    <!-- 手术种族不匹配时的提示 -->
+    <SurgeryRace_UnableToSet>种族不匹配，无法设置</SurgeryRace_UnableToSet>
+    <!-- 剥光 -->
+    <ColumnStrip_Doing>正在剥光</ColumnStrip_Doing>
+    <ColumnStripShiftClickTip>Shift + 左键点击: 剥光全部\nShift + 右键点击: 取消全部</ColumnStripShiftClickTip>
+    <!-- 基因 -->
+    <GeneExtraction_Policy>基因提取方案</GeneExtraction_Policy>
+    <GeneExtraction_Save>保存</GeneExtraction_Save>
+    <GeneExtraction_Doing>执行</GeneExtraction_Doing>
+    <GeneExtraction_Cancel>取消执行</GeneExtraction_Cancel>
+    <GeneExtraction_Optional>可选基因</GeneExtraction_Optional>
+    <GeneExtraction_Selected>已选基因</GeneExtraction_Selected>
+    <GeneExtraction_Search>搜索基因</GeneExtraction_Search>
+    <GeneExtraction_Info>在此设置中选择想要从囚犯身上提取的基因，保存并点击执行，会自动的将符合基因的囚犯加入到基因提取器的任务中。\n\n操作说明：\n1. 从左侧“可选基因”列表中点击基因可将其添加到提取列表\n2. 在右侧“已选基因”列表中点击基因可将其移除\n3. 使用顶部搜索框可快速查找特定基因\n4. 选择基因后，点击“保存”按钮保存当前设置\n5. 点击“执行”按钮开始基因提取过程\n6. 点击“取消执行”可暂停基因提取，但不会取消正在进行的任务\n\n注意：\n只有基因提取器可提取的基因才会显示在此列表中。\n执行过程是一个周期任务，点击执行后会一直执行，直到没有符合条件的囚犯或没有可用的基因提取器。</GeneExtraction_Info>
+    <GeneExtraction_Info_Title>基因提取说明</GeneExtraction_Info_Title>
+    <GeneExtraction_Info_AText>确定</GeneExtraction_Info_AText>
+    <GeneExtraction_NoPolicy>暂未开启提取方案</GeneExtraction_NoPolicy>
+    <GeneExtraction_MatchingGene>匹配的基因</GeneExtraction_MatchingGene>
+    <GeneExtraction_NoMatchingGene>没有匹配的基因</GeneExtraction_NoMatchingGene>
+    <!-- 汲血和收取血原质默认设置 -->
+    <BloodfeedDefaultSetting_Label>汲血默认设置</BloodfeedDefaultSetting_Label>
+    <BloodfeedDefaultSettingTooltip>启用后，新捕获的囚犯将自动启用汲血</BloodfeedDefaultSettingTooltip>
+    <HemogenFarmDefaultSetting_Label>收取血原质默认设置</HemogenFarmDefaultSetting_Label>
+    <HemogenFarmDefaultSettingTooltip>启用后，新捕获的囚犯将自动启用收取血原质</HemogenFarmDefaultSettingTooltip>
+    <!-- 囚犯互动默认设置 -->
+    <PrisonerInteraction_DefaultSettings>囚犯互动默认设置</PrisonerInteraction_DefaultSettings>
+    <PrisonerInteraction_Mode>互动模式</PrisonerInteraction_Mode>
+    <PrisonerInteraction_DefaultValue>默认设置</PrisonerInteraction_DefaultValue>
+    <PrisonerInteraction_NoRaces>无任何种族</PrisonerInteraction_NoRaces>
+    <PrisonerInteraction_Mode_EqualTreatment>一视同仁</PrisonerInteraction_Mode_EqualTreatment>
+    <PrisonerInteraction_Mode_EqualTreatment_Tip>全局统一设置</PrisonerInteraction_Mode_EqualTreatment_Tip>
+    <PrisonerInteraction_Mode_ByRace>分门别类</PrisonerInteraction_Mode_ByRace>
+    <PrisonerInteraction_Mode_ByRace_Tip>按种族分别设置</PrisonerInteraction_Mode_ByRace_Tip>
+    <PrisonerInteraction_Mode_ByGender>因性制宜</PrisonerInteraction_Mode_ByGender>
+    <PrisonerInteraction_Mode_ByGender_Tip>仅按性别分别设置</PrisonerInteraction_Mode_ByGender_Tip>
+    <PrisonerInteraction_Mode_ByRaceAndGender>因族因性</PrisonerInteraction_Mode_ByRaceAndGender>
+    <PrisonerInteraction_Mode_ByRaceAndGender_Tip>按种族与性别组合分别设置</PrisonerInteraction_Mode_ByRaceAndGender_Tip>
+</LanguageData>

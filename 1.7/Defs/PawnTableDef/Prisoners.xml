@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <PawnTableDef>
+        <defName>Prisoners</defName>
+        <workerClass>PrisonerManagementPanel.PawnTable_Prisoners</workerClass>
+        <columns>
+            <li>LabelWithIcon</li>
+            <li MayRequire="Ludeon.RimWorld.Ideology">Ideo</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">Xenotype</li>
+            <li>FoodRestriction</li>
+            <li>Gender</li>
+            <li>Age</li>
+            <li>MedicalCare</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">Bloodfeed</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">HemogenFarm</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">GeneExtraction</li>
+            <li>PrisonBreakMTBDays</li>
+            <li>RecruitmentResistance</li>
+            <li>SlavePrice</li>
+            <li>Strip</li>
+            <li>PrisonerInteraction</li>
+            <li>Surgery</li>
+        </columns>
+    </PawnTableDef>
+</Defs>
+    

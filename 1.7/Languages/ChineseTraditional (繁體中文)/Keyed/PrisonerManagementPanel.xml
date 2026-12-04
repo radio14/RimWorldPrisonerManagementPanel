@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <ManageSurgeryPolicies>管理手術方案</ManageSurgeryPolicies>
+    <SurgeryPolicy_TitleKey>手術方案</SurgeryPolicy_TitleKey>
+    <SurgeryPolicy_TipKey>建立與管理方案範本，以控制俘虜接受的手術清單。</SurgeryPolicy_TipKey>
+    <SurgeryPolicy_Info>為俘虜指派手術方案：建立新方案或選擇現有方案。\n手術方案是一次性操作。指派後，俘虜將依照方案進行手術。\n手術完成後，方案標記會保留，但不會重複執行，除非方案本身被修改。\n特殊方案\n無方案：不安排任何手術。\n清除所有手術：移除該俘虜手術清單中的所有待執行手術。不影響當前正在進行的手術。</SurgeryPolicy_Info>
+    <SurgeryPolicy_ClearPolicy>清除所有手術</SurgeryPolicy_ClearPolicy>
+    <SurgeryPolicy_NonePolicy_Info>此方案為系統預設方案，不安排任何手術</SurgeryPolicy_NonePolicy_Info>
+    <SurgeryPolicy_ClearPolicy_Info>此方案為系統預設方案，移除該俘虜手術清單中的所有待執行手術。不影響當前正在進行的手術。</SurgeryPolicy_ClearPolicy_Info>
+    <SurgeryPolicy_Delete_Report>無法刪除系統預設的手術方案</SurgeryPolicy_Delete_Report>
+    <SurgeryPolicy_WhenUseDelete_Report>此手術方案正在使用中，請先將所有使用此方案的人物取消使用: {0}</SurgeryPolicy_WhenUseDelete_Report>
+    <SurgeryPolicy_Delete_Default_Report>無法刪除預設手術方案</SurgeryPolicy_Delete_Default_Report>
+    <SurgeryPolicy_Selected>已選擇的配方</SurgeryPolicy_Selected>
+    <SurgeryPolicy_List_Expand>展開</SurgeryPolicy_List_Expand>
+    <SurgeryPolicy_List_Collapse>收起</SurgeryPolicy_List_Collapse>
+    <!-- 手術模式翻譯 -->
+    <SurgeryApplyMode_ApplyModeSelection_Title>選擇手術應用模式：</SurgeryApplyMode_ApplyModeSelection_Title>
+    <SurgeryApplyMode_ReplaceAll_Label>完全替換</SurgeryApplyMode_ReplaceAll_Label>
+    <SurgeryApplyMode_Append_Label>追加</SurgeryApplyMode_Append_Label>
+    <SurgeryApplyMode_PartialUpdate_Label>部分更新</SurgeryApplyMode_PartialUpdate_Label>
+    <SurgeryApplyMode_Unknown_Label>未知模式</SurgeryApplyMode_Unknown_Label>
+    <!-- 手術模式提示翻譯 -->
+    <SurgeryApplyMode_ReplaceAll_Tip>清空當前人物所有手術，並完全替換為方案中的手術。</SurgeryApplyMode_ReplaceAll_Tip>
+    <SurgeryApplyMode_Append_Tip>保留當前手術，並添加方案中的手術。</SurgeryApplyMode_Append_Tip>
+    <SurgeryApplyMode_PartialUpdate_Tip>僅添加不存在的手術。</SurgeryApplyMode_PartialUpdate_Tip>
+    <SurgeryApplyMode_Unknown_Tip>發生錯誤，未知模式</SurgeryApplyMode_Unknown_Tip>
+    <!-- 手術種族不匹配時的提示 -->
+    <SurgeryRace_UnableToSet>種族不匹配，無法設置</SurgeryRace_UnableToSet>
+    <!-- 掠奪 -->
+    <ColumnStrip_Doing>正在掠奪</ColumnStrip_Doing>
+    <ColumnStripShiftClickTip>Shift+左鍵：全部掠奪\nShift+右鍵：全部取消</ColumnStripShiftClickTip>
+    <!-- 基因 -->
+    <GeneExtraction_Policy>基因抽取方案</GeneExtraction_Policy>
+    <GeneExtraction_Save>儲存</GeneExtraction_Save>
+    <GeneExtraction_Doing>執行</GeneExtraction_Doing>
+    <GeneExtraction_Cancel>取消執行</GeneExtraction_Cancel>
+    <GeneExtraction_Optional>可選基因</GeneExtraction_Optional>
+    <GeneExtraction_Selected>已選基因</GeneExtraction_Selected>
+    <GeneExtraction_Search>搜尋基因</GeneExtraction_Search>
+    <GeneExtraction_Info>在此設定中選擇想要從俘虜身上抽取的基因，儲存並點擊執行，會自動地將符合基因的俘虜加入到基因抽取器的任務中。\n\n操作說明：\n1. 從左側「可選基因」列表中點擊基因可將其新增至抽取列表\n2. 在右側「已選基因」列表中點擊基因可將其移除\n3. 使用頂部搜尋框可快速尋找特定基因\n4. 選擇基因後，點擊「儲存」按鈕儲存目前設定\n5. 點擊「執行」按鈕開始基因抽取過程\n6. 點擊「取消執行」可暫停基因抽取，但不會取消正在進行的任務\n\n注意：\n只有基因抽取器可提取的基因才會顯示在此列表中。\n執行過程是一個週期任務，點擊執行後會持續執行，直到沒有符合條件的俘虜或沒有可用的基因抽取器。</GeneExtraction_Info>
+    <GeneExtraction_Info_Title>基因抽取說明</GeneExtraction_Info_Title>
+    <GeneExtraction_Info_AText>確定</GeneExtraction_Info_AText>
+    <GeneExtraction_NoPolicy>暫未開啟提取方案</GeneExtraction_NoPolicy>
+    <GeneExtraction_MatchingGene>匹配的基因</GeneExtraction_MatchingGene>
+    <GeneExtraction_NoMatchingGene>沒有匹配的基因</GeneExtraction_NoMatchingGene>
+    <!-- 只供吸血和血原畜養預設設定 -->
+    <BloodfeedDefaultSetting_Label>只供吸血預設設定</BloodfeedDefaultSetting_Label>
+    <BloodfeedDefaultSettingTooltip>啟用後，新捕獲的俘虜將自動啟用只供吸血標誌</BloodfeedDefaultSettingTooltip>
+    <HemogenFarmDefaultSetting_Label>血原畜養預設設定</HemogenFarmDefaultSetting_Label>
+    <HemogenFarmDefaultSettingTooltip>啟用後，新捕獲的俘虜將自動啟用血原畜養標誌</HemogenFarmDefaultSettingTooltip>
+    <!-- 俘虜互動默认设置 -->
+    <PrisonerInteraction_DefaultSettings>俘虜互動預設設定</PrisonerInteraction_DefaultSettings>
+    <PrisonerInteraction_Mode>互動模式</PrisonerInteraction_Mode>
+    <PrisonerInteraction_DefaultValue>預設設定</PrisonerInteraction_DefaultValue>
+    <PrisonerInteraction_NoRaces>無任何物種</PrisonerInteraction_NoRaces>
+    <PrisonerInteraction_Mode_EqualTreatment>一視同仁</PrisonerInteraction_Mode_EqualTreatment>
+    <PrisonerInteraction_Mode_EqualTreatment_Tip>全域統一設定</PrisonerInteraction_Mode_EqualTreatment_Tip>
+    <PrisonerInteraction_Mode_ByRace>分門別類</PrisonerInteraction_Mode_ByRace>
+    <PrisonerInteraction_Mode_ByRace_Tip>按物種分別設定</PrisonerInteraction_Mode_ByRace_Tip>
+    <PrisonerInteraction_Mode_ByGender>因性制宜</PrisonerInteraction_Mode_ByGender>
+    <PrisonerInteraction_Mode_ByGender_Tip>僅按性別分別設定</PrisonerInteraction_Mode_ByGender_Tip>
+    <PrisonerInteraction_Mode_ByRaceAndGender>因族因性</PrisonerInteraction_Mode_ByRaceAndGender>
+    <PrisonerInteraction_Mode_ByRaceAndGender_Tip>按物種與性別組合分別設定</PrisonerInteraction_Mode_ByRaceAndGender_Tip>
+</LanguageData>

@@ -38,7 +38,11 @@ namespace PrisonerManagementPanel.Surgery
 
         // 数据版本 2025/07/21: 1
         // 数据版本 2025/10/19：2 添加种族
-        private int _dataVersion = 2;
+        // 数据版本 2026/12/04：3 策略改为按 id 存储，修复读档后策略引用失效变 null
+        private int _dataVersion = 3;
+
+        // 默认策略按 id 保存（Scribe_References 对普通对象无效）
+        private int _defaultPolicyID = -1;
 
 
         public PawnSurgeryPolicyStorage()
@@ -67,14 +71,18 @@ namespace PrisonerManagementPanel.Surgery
             _pawnPolicies.Clear();
             _policyToPawnsMap.Clear();
 
+            NormalizeBasePolicies();
+            ResolvePoliciesAfterLoad();
+
             // 获取所有囚犯
             List<Pawn> allPrisoners = Find.Maps
                 .SelectMany(map => map.mapPawns.PrisonersOfColony)
                 .ToList();
 
-            // 创建一个字典用于快速查找
+            // 创建一个字典用于快速查找（同一 pawn 重复出现时取第一条）
             Dictionary<int, SurgeryPolicy> pawnPolicyDict = _pawnPolicyPairs
-                .ToDictionary(pair => pair.pawnID, pair => pair.SurgeryPolicy);
+                .GroupBy(pair => pair.pawnID)
+                .ToDictionary(group => group.Key, group => group.First().SurgeryPolicy ?? NonePolicy);
 
             // 遍历所有囚犯
             foreach (Pawn pawn in allPrisoners)
@@ -84,7 +92,7 @@ namespace PrisonerManagementPanel.Surgery
                     continue;
                 }
 
-                if (pawnPolicyDict.TryGetValue(pawn.thingIDNumber, out SurgeryPolicy policy))
+                if (pawnPolicyDict.TryGetValue(pawn.thingIDNumber, out SurgeryPolicy policy) && policy != null)
                 {
                     // 如果有对应的策略，使用它
                     // Log.Message($"为 Pawn {pawn.thingIDNumber} 加载策略: {policy.label}");
@@ -134,15 +142,17 @@ namespace PrisonerManagementPanel.Surgery
                     _pawnPolicyPairs.Add(new PawnSurgeryPolicyPair
                     {
                         pawnID = pair.Key.thingIDNumber,
-                        SurgeryPolicy = pair.Value
+                        policyID = pair.Value?.id ?? NonePolicy.id
                     });
                 }
+
+                _defaultPolicyID = _defaultPolicy?.id ?? NonePolicy.id;
             }
 
             Scribe_Values.Look(ref _dataVersion, "dataVersion", 1);
             Scribe_Collections.Look(ref _pawnPolicyPairs, "pawnPolicyPairs", LookMode.Deep);
             Scribe_Collections.Look(ref _allSurgeryPolicy, "allSurgeryPolicy", LookMode.Deep);
-            Scribe_References.Look(ref _defaultPolicy, "defaultPolicy");
+            Scribe_Values.Look(ref _defaultPolicyID, "defaultPolicyID", -1);
 
             // Log.Message($"PrisonerManagementPanel version {_dataVersion}");
 
@@ -153,7 +163,77 @@ namespace PrisonerManagementPanel.Surgery
                 FixLegacyData();
             }
 
-            _dataVersion = 2;
+            _dataVersion = 3;
+        }
+
+        // 确保 None/Clear 两个基础策略始终是全局实例（读档后列表里是反序列化出的副本，
+        // 需要替换回字段实例，否则依赖引用相等的判断会失效）
+        private void NormalizeBasePolicies()
+        {
+            if (_allSurgeryPolicy == null)
+            {
+                _allSurgeryPolicy = new List<SurgeryPolicy>();
+            }
+
+            for (int i = 0; i < _allSurgeryPolicy.Count; i++)
+            {
+                SurgeryPolicy policy = _allSurgeryPolicy[i];
+                if (policy == null)
+                {
+                    continue;
+                }
+
+                if (policy.id == NonePolicy.id)
+                {
+                    _allSurgeryPolicy[i] = NonePolicy;
+                }
+                else if (policy.id == ClearPolicy.id)
+                {
+                    _allSurgeryPolicy[i] = ClearPolicy;
+                }
+            }
+
+            if (!_allSurgeryPolicy.Any(p => p != null && p.id == NonePolicy.id))
+            {
+                _allSurgeryPolicy.Insert(0, NonePolicy);
+            }
+
+            if (!_allSurgeryPolicy.Any(p => p != null && p.id == ClearPolicy.id))
+            {
+                _allSurgeryPolicy.Add(ClearPolicy);
+            }
+        }
+
+        // 读档后按 id 把策略解析回实例（旧档无法解析的引用一律回退 NonePolicy）
+        private void ResolvePoliciesAfterLoad()
+        {
+            _defaultPolicy = FindPolicyById(_defaultPolicyID) ?? NonePolicy;
+
+            if (_pawnPolicyPairs == null)
+            {
+                _pawnPolicyPairs = new List<PawnSurgeryPolicyPair>();
+                return;
+            }
+
+            foreach (PawnSurgeryPolicyPair pair in _pawnPolicyPairs)
+            {
+                if (pair == null)
+                {
+                    continue;
+                }
+
+                pair.SurgeryPolicy = FindPolicyById(pair.policyID) ?? NonePolicy;
+            }
+        }
+
+        private SurgeryPolicy FindPolicyById(int id)
+        {
+            if (_allSurgeryPolicy == null)
+            {
+                return null;
+            }
+
+            return _allSurgeryPolicy.FirstOrDefault(p => p != null && p.id == id);
         }
 
         // 修复旧版本数据
@@ -229,7 +309,8 @@ namespace PrisonerManagementPanel.Surgery
             _policyToPawnsMap.Clear();
 
             Dictionary<int, SurgeryPolicy> pawnPolicyDict = _pawnPolicyPairs
-                .ToDictionary(pair => pair.pawnID, pair => pair.SurgeryPolicy);
+                .GroupBy(pair => pair.pawnID)
+                .ToDictionary(group => group.Key, group => group.First().SurgeryPolicy ?? NonePolicy);
 
             // 获取所有囚犯
             List<Pawn> allPrisoners = Find.Maps
@@ -257,7 +338,7 @@ namespace PrisonerManagementPanel.Surgery
 
         public SurgeryPolicy GetDefaultPolicy()
         {
-            return _defaultPolicy;
+            return _defaultPolicy ?? NonePolicy;
         }
 
         // 获取所有的 SurgeryPolicy
@@ -293,8 +374,8 @@ namespace PrisonerManagementPanel.Surgery
             }
 
             // 检查 pawn 的种族 和 policy 是否匹配 且 不是 NonePolicy 不是 ClearPolicy
-            if (!RaceUtils.IsRaceMatch(pawn.def, policy.RecipeFilter.Race) && !IsNullPolicy(policy) &&
-                !IsClearPolicy(policy))
+            if (policy != null && !IsNullPolicy(policy) && !IsClearPolicy(policy) &&
+                !RaceUtils.IsRaceMatch(pawn.def, policy.RecipeFilter.Race))
             {
                 Messages.Message($"{pawn.Name} ({"Race".Translate()}: {pawn.def.LabelCap})" +
                                  $"{policy.label} ({"Race".Translate()}: {policy.RecipeFilter.Race?.LabelCap ?? "None".Translate()})" +
@@ -324,7 +405,7 @@ namespace PrisonerManagementPanel.Surgery
         // 获取 Pawn 的手术策略
         public SurgeryPolicy GetPolicyForPawn(Pawn pawn)
         {
-            if (_pawnPolicies.TryGetValue(pawn, out SurgeryPolicy policy))
+            if (pawn != null && _pawnPolicies.TryGetValue(pawn, out SurgeryPolicy policy) && policy != null)
             {
                 if (IsClearPolicy(policy))
                 {
@@ -371,7 +452,7 @@ namespace PrisonerManagementPanel.Surgery
         // 给Pawn 应用默认的手术策略
         public void ApplyDefaultSurgeryPolicy(Pawn pawn)
         {
-            SurgeryPolicy policy = _defaultPolicy;
+            SurgeryPolicy policy = _defaultPolicy ?? NonePolicy;
             SetPawnSurgeryPolicy(pawn, policy);
         }
 
@@ -494,6 +575,11 @@ namespace PrisonerManagementPanel.Surgery
 
         public void UpdatePawnMedicalBills(Pawn pawn, SurgeryPolicy policy)
         {
+            if (policy == null)
+            {
+                return;
+            }
+
             ThingDef race = policy.RecipeFilter.Race ?? RaceUtils.DefaultRace();
 
             if (!ShouldApplyPolicy(pawn))
@@ -629,7 +715,7 @@ namespace PrisonerManagementPanel.Surgery
         // 是否是 无
         public bool IsNonePolicy(SurgeryPolicy policy)
         {
-            return policy == NonePolicy || policy == null || policy.id == NonePolicy.id;
+            return policy == null || policy == NonePolicy || policy.id == NonePolicy.id;
         }
 
         // 是否是 null
@@ -641,7 +727,7 @@ namespace PrisonerManagementPanel.Surgery
         // 是否是清空所有手术
         public bool IsClearPolicy(SurgeryPolicy policy)
         {
-            return policy.id == ClearPolicy.id;
+            return policy != null && policy.id == ClearPolicy.id;
         }
 
         // 是否可以应用

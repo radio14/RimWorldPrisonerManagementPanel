@@ -35,6 +35,7 @@ public static class PrisonerInteractionUtils
         CompStudiable comp;
         return pawn.TryGetComp<CompStudiable>(out comp) &&
                comp.EverStudiable() &&
+               pawn.kindDef != null &&
                pawn.kindDef.studiableAsPrisoner &&
                !pawn.everLostEgo;
     }
@@ -48,7 +49,7 @@ public static class PrisonerInteractionUtils
                 MessageTypeDefOf.CautionInput);
 
         if (newMode == PrisonerInteractionModeDefOf.Convert && pawn.guest.ideoForConversion == null)
-            pawn.guest.ideoForConversion = Faction.OfPlayer.ideos.PrimaryIdeo;
+            pawn.guest.ideoForConversion = Faction.OfPlayer.ideos?.PrimaryIdeo;
 
         if (newMode == PrisonerInteractionModeDefOf.Execution && pawn.MapHeld != null &&
             !ColonyHasAnyWardenCapableOfViolence(pawn.MapHeld))

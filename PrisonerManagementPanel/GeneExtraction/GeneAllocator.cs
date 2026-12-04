@@ -17,7 +17,7 @@ public static class GeneAllocator
             return;
         }
         
-        if (!GeneExtractionStorage.Instance.IsOpen() || !CanStart())
+        if (GeneExtractionStorage.Instance?.IsOpen() != true || !CanStart())
         {
             return;
         }
@@ -66,7 +66,7 @@ public static class GeneAllocator
             return false;
         }
         
-        if (!GeneExtractionStorage.Instance.IsOpen() || !CanStart())
+        if (GeneExtractionStorage.Instance?.IsOpen() != true || !CanStart())
         {
             return false;
         }

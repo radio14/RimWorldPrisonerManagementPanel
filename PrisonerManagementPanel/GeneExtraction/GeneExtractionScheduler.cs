@@ -19,7 +19,7 @@ public class GeneExtractionScheduler : GameComponent
     public override void GameComponentTick()
     {
         base.GameComponentTick();
-        if (!GeneExtractionStorage.Instance.IsOpen())
+        if (GeneExtractionStorage.Instance?.IsOpen() != true)
         {
             return;
         }

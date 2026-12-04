@@ -32,22 +32,23 @@ public static class SetGuestStatus_Patch
             Pawn pawnField = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
             if (pawnField != null)
             {
-                PawnSurgeryPolicyStorage.Instance.ApplyDefaultSurgeryPolicy(pawnField);
+                PawnSurgeryPolicyStorage.Instance?.ApplyDefaultSurgeryPolicy(pawnField);
                 
                 // Bloodfeed defualt setting
-                if (PrisonerManagementPanelMod.Settings.defaultBloodfeed)
+                var settings = PrisonerManagementPanelMod.Settings;
+                if (settings != null && settings.defaultBloodfeed)
                 {
                     PawnColumnWorker_Bloodfeed.SetAllowBloodfeed(pawnField, true);
                 }
                 
                 // HemogenFarm default setting
-                if (PrisonerManagementPanelMod.Settings.defaultHemogenFarm)
+                if (settings != null && settings.defaultHemogenFarm)
                 {
                     PawnColumnWorker_HemogenFarm.SetAllowHemogenHarvest(pawnField, true);
                 }
 
                 // 设置默认互动模式
-                PrisonerInteractionSettingStorage.Instance.SetPrisonerInteractionModeForPawn(pawnField);
+                PrisonerInteractionSettingStorage.Instance?.SetPrisonerInteractionModeForPawn(pawnField);
                 
                 // 重置基因提取时间
                 GeneExtractionScheduler_CheckInterval.Reset();

@@ -7,3 +7,7 @@
 # Build output
 bin/
 obj/
+
+# 1.7 构建产物（1.6 的发布产物仍纳入版本控制）
+1.7/Assemblies/*.dll
+1.7/Assemblies/*.pdb

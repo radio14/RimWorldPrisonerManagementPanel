@@ -71,7 +71,6 @@
         <Compile Include="GeneExtraction\GeneExtractionScheduler_CheckInterval.cs" />
         <Compile Include="GeneExtraction\GeneExtractionStorage.cs" />
         <Compile Include="MainTabWindow_PrisonersTab.cs" />
-        <Compile Include="Patch\Building_GeneExtractor_Tick_Patch.cs" />
         <Compile Include="Patch\SetGuestStatus_Patch.cs" />
         <Compile Include="PrisonerInteraction\Dialog_ManagePrisonerInteraction.cs" />
         <Compile Include="PrisonerInteraction\PrisonerInteractionSettingStorage.cs" />

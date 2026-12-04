@@ -1,0 +1,9 @@
+# IDE
+.idea/
+.vs/
+*.DotSettings.user
+*.user
+
+# Build output
+bin/
+obj/

@@ -145,6 +145,7 @@ namespace PrisonerManagementPanel.Surgery
 
             // 计算内容高度
             float contentHeight = CalculateAllRecipesHeight(state.quickSearch.filter, forceHiddenDefs, filter);
+            Log.Message($"[PMP-DEBUG] contentHeight={contentHeight} searchActive={state.quickSearch.filter.Active} recipeCount={PawnSurgeryPolicyStorage.AllRecipes.Count()}");
             Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, contentHeight);
 
             Widgets.BeginScrollView(listRect, ref state.rightScrollPosition, viewRect);
@@ -161,6 +162,9 @@ namespace PrisonerManagementPanel.Surgery
         private static void DrawFlatRecipeList(Listing_Standard listing, UIState state, RecipeFilter filter,
             SurgeryPolicy policy, IEnumerable<RecipeDef> forceHiddenDefs)
         {
+            int normalRows = 0;
+            int partRows = 0;
+
             foreach (RecipeDef recipe in PawnSurgeryPolicyStorage.AllRecipes)
             {
                 // 过滤隐藏项
@@ -171,7 +175,7 @@ namespace PrisonerManagementPanel.Surgery
                     recipe.targetsBodyPart && recipe.appliedOnFixedBodyParts.Count != 0)
                 {
                     // 对于需要选择身体部位的配方，显示所有可能的身体部位选项
-                    DrawBodyPartOptions(listing, recipe, filter, policy, state.quickSearch.filter);
+                    partRows += DrawBodyPartOptions(listing, recipe, filter, policy, state.quickSearch.filter);
                 }
                 else
                 {
@@ -182,11 +186,14 @@ namespace PrisonerManagementPanel.Surgery
                     // 普通配方直接添加
                     listing.Gap(4f);
                     Rect rowRect = listing.GetRect(24f);
+                    normalRows++;
 
                     // 绘制带有图标的配方项
                     DrawRecipeWithIcon(rowRect, recipe, filter, policy);
                 }
             }
+
+            Log.Message($"[PMP-DEBUG] drawnRows normal={normalRows} parts={partRows} total={normalRows + partRows}");
         }
 
         private static void DrawRecipeWithIcon(Rect rect, RecipeDef recipe, RecipeFilter filter, SurgeryPolicy policy)
@@ -215,9 +222,10 @@ namespace PrisonerManagementPanel.Surgery
             }
         }
 
-        private static void DrawBodyPartOptions(Listing_Standard listing, RecipeDef recipe, RecipeFilter filter,
+        private static int DrawBodyPartOptions(Listing_Standard listing, RecipeDef recipe, RecipeFilter filter,
             SurgeryPolicy policy, QuickSearchFilter searchFilter)
         {
+            int rows = 0;
             ThingDef selectedRace = filter.Race;
             IEnumerable<BodyPartRecord> bodyParts = BodyPartUtils.GetAllBodyPartsForRace(selectedRace);
 
@@ -238,12 +246,13 @@ namespace PrisonerManagementPanel.Surgery
 
                     listing.Gap(4f);
                     Rect partRect = listing.GetRect(24f);
+                    rows++;
 
                     // 显示配方名称+身体部位名称
                     DrawBodyPartRecipeWithIcon(partRect, recipe, part, combinedLabel, filter, policy);
                 }
 
-                return;
+                return rows;
             }
 
             foreach (BodyPartRecord part in bodyParts)
@@ -258,10 +267,13 @@ namespace PrisonerManagementPanel.Surgery
 
                     listing.Gap(4f);
                     Rect partRect = listing.GetRect(24f);
+                    rows++;
 
                     DrawBodyPartRecipeWithIcon(partRect, recipe, part, combinedLabel, filter, policy);
                 }
             }
+
+            return rows;
         }
 
         private static void DrawBodyPartRecipeWithIcon(Rect rect, RecipeDef recipe, BodyPartRecord part, string label,
@@ -362,14 +374,7 @@ namespace PrisonerManagementPanel.Surgery
                     // 每个有效身体部位一行
                     height += 28f * validPartCount;
                 }
-
-                // 每个配方之间有一个gap(4f)
-                height += 4f;
             }
-
-            // 安全冗余
-            if (height > 0)
-                height += 50f;
 
             return height;
         }

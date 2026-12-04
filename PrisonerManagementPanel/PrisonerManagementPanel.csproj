@@ -36,9 +36,11 @@
     <ItemGroup>
         <Reference Include="0Harmony">
           <HintPath>..\..\..\1.7\0Harmony.dll</HintPath>
+          <Private>False</Private>
         </Reference>
         <Reference Include="Assembly-CSharp">
           <HintPath>..\..\..\1.7\Assembly-CSharp.dll</HintPath>
+          <Private>False</Private>
         </Reference>
         <Reference Include="System"/>
         <Reference Include="System.Core"/>
@@ -46,9 +48,11 @@
         <Reference Include="System.Xml"/>
         <Reference Include="Waylith.UnityCompat">
           <HintPath>..\..\..\1.7\Waylith.UnityCompat.dll</HintPath>
+          <Private>False</Private>
         </Reference>
         <Reference Include="UnityStubs">
           <HintPath>..\..\..\1.7\UnityStubs.dll</HintPath>
+          <Private>False</Private>
         </Reference>
     </ItemGroup>
     <ItemGroup>

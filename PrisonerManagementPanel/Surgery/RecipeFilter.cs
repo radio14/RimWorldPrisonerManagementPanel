@@ -73,13 +73,13 @@ namespace PrisonerManagementPanel.Surgery
             if (item.Recipe.defName == "RemoveBodyPart")
             {
                 _allowedItems.Add(item);
-                Log.Message($"添加的任务 移除身体部位：{item.Recipe.defName} - {item.Recipe.label}");
+                // Log.Message($"添加的任务 移除身体部位：{item.Recipe.defName} - {item.Recipe.label}");
             }
             else
             {
                 // 普通配方直接添加
                 _allowedItems.Add(item);
-                Log.Message($"添加的任务：{item.Recipe.defName} - {item.Recipe.label}");
+                // Log.Message($"添加的任务：{item.Recipe.defName} - {item.Recipe.label}");
             }
         }
 

@@ -35,7 +35,16 @@ public static class GeneAllocator
             var prisoners = Find.CurrentMap.mapPawns.PrisonersOfColony
                 .Where(pawn => pawn.Spawned && pawn.IsPrisonerOfColony)
                 .ToList();
-            // 查找第一个符合条件的囚犯
+            // 查找第一个符合条件的囚犯，以下条件全部满足才会被分配：
+            // 1. availableExtractor.CanAcceptPawn(pawn)：提取器本身能接受该囚犯，
+            //    包含游戏原生的校验（设备状态、囚犯是否可用、基因是否可提取等）；
+            // 2. IsEligibleForExtraction(pawn)：当前适合被提取基因，内部要求：
+            //    - 囚犯存活且持有配置中选中的目标基因（HasGene）；
+            //    - 不处于「基因重构」状态（XenogermReplicating）——此时提取会直接杀死囚犯；
+            //    - 不处于「基因缺失休克」状态（XenogermLossShock）——提取后的 2 天虚弱期，
+            //      避免对同一囚犯连续提取导致虚弱效果叠加、伤亡率上升；
+            // 3. !IsPawnSelectedByOtherExtractor(...)：没有被其他提取器选中，
+            //    避免同一个囚犯被多个提取器重复分配。
             var prisoner = prisoners.FirstOrDefault(pawn =>
                 (bool)availableExtractor.CanAcceptPawn(pawn) &&
                 IsEligibleForExtraction(pawn) &&

@@ -1,8 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <ManageSurgeryPolicies>管理手术方案</ManageSurgeryPolicies>
     <SurgeryPolicy_TitleKey>手术方案</SurgeryPolicy_TitleKey>
     <SurgeryPolicy_TipKey>创建和管理方案模板，以控制囚犯采取的手术清单。</SurgeryPolicy_TipKey>
+    <SurgeryPolicy_LoadAsNew>载入为新配置</SurgeryPolicy_LoadAsNew>
+    <SurgeryPolicy_Load>载入</SurgeryPolicy_Load>
+    <SurgeryPolicy_Save>保存</SurgeryPolicy_Save>
+    <SurgeryPolicy_Templates_Title>全局配置</SurgeryPolicy_Templates_Title>
+    <SurgeryPolicy_Templates_SaveName>名称</SurgeryPolicy_Templates_SaveName>
+    <SurgeryPolicy_Templates_Overwrite>覆盖</SurgeryPolicy_Templates_Overwrite>
+    <SurgeryPolicy_Templates_Empty>暂无全局配置</SurgeryPolicy_Templates_Empty>
+    <SurgeryPolicy_Templates_Saved>已保存到全局配置</SurgeryPolicy_Templates_Saved>
+    <SurgeryPolicy_Templates_Loaded>已载入为新方案</SurgeryPolicy_Templates_Loaded>
+    <SurgeryPolicy_Templates_RaceMissing>该方案依赖的种族当前未加载，已回退为人类</SurgeryPolicy_Templates_RaceMissing>
+    <SurgeryPolicy_Templates_RecipesMissing>该方案有 {0} 个配方依赖未加载的 mod，已跳过</SurgeryPolicy_Templates_RecipesMissing>
+    <SurgeryTemplateFilePath_Label>全局模板文件路径</SurgeryTemplateFilePath_Label>
+    <SurgeryTemplateFilePath_Hint>留空使用默认路径：{0}。可填目录或完整文件路径，填目录时自动使用默认文件名。</SurgeryTemplateFilePath_Hint>
+    <SurgeryTemplateFilePath_Resolved>当前路径：{0}</SurgeryTemplateFilePath_Resolved>
+    <SurgeryTemplateFilePath_Problem>路径不可用，请检查目录是否存在、是否有读写权限</SurgeryTemplateFilePath_Problem>
+    <SurgeryPolicy_Templates_LoadFailed>读取全局模板文件失败，请检查路径和文件权限</SurgeryPolicy_Templates_LoadFailed>
+    <SurgeryPolicy_Templates_SaveFailed>保存全局模板文件失败，请检查路径和写入权限</SurgeryPolicy_Templates_SaveFailed>
     <SurgeryPolicy_Info>为囚犯指派手术方案：创建新方案或选择现有方案。\n手术方案是一次性操作。指派后，囚犯将按方案进行手术。\n手术完成后，方案标记保留，但不会重复执行，除非方案本身被修改。\n特殊方案：\n【无方案】：不安排任何手术。\n【清除所有手术】：移除该囚犯手术清单中的所有待执行手术。不影响当前正在进行的手术。</SurgeryPolicy_Info>
     <SurgeryPolicy_ClearPolicy>清空所有手术</SurgeryPolicy_ClearPolicy>
     <SurgeryPolicy_NonePolicy_Info>此方案为系统预设方案，不安排任何手术</SurgeryPolicy_NonePolicy_Info>

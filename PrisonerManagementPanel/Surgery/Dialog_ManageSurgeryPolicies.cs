@@ -49,6 +49,105 @@ public class Dialog_ManageSurgeryPolicies(SurgeryPolicy policy) : Dialog_ManageP
         // 添加信息按钮在标题旁
         Rect titleRect = new Rect(inRect.x, inRect.y, inRect.width, 32f);
         AddInfoButton(titleRect);
+
+        // 全局模板库相关按钮
+        DrawTemplateButtons(inRect, titleRect);
+    }
+
+    private const float TemplateButtonWidth = 110f;
+    private const float TemplateButtonHeight = 26f;
+    private const float TemplateButtonGap = 6f;
+
+    // 绘制全局模板库按钮：
+    // - 「载入为新配置」始终显示在右上角
+    // - 「载入」「保存」仅在选中玩家自定义方案时出现（无 / 清空所有手术不可替换或修改）
+    private void DrawTemplateButtons(Rect inRect, Rect titleRect)
+    {
+        GameFont prevFont = Text.Font;
+        Text.Font = GameFont.Small;
+
+        try
+        {
+            float y = titleRect.y + (titleRect.height - TemplateButtonHeight) / 2f;
+            // 右上角留出关闭按钮（X）的位置
+            float right = inRect.xMax - 34f;
+
+            PawnSurgeryPolicyStorage storage = PawnSurgeryPolicyStorage.Instance;
+            bool isCustomPolicy = SelectedPolicy != null
+                                  && storage != null
+                                  && !storage.IsNonePolicy(SelectedPolicy)
+                                  && !storage.IsClearPolicy(SelectedPolicy);
+
+            Rect loadAsNewRect = new Rect(right - TemplateButtonWidth, y, TemplateButtonWidth, TemplateButtonHeight);
+            if (Widgets.ButtonText(loadAsNewRect, "SurgeryPolicy_LoadAsNew".Translate()))
+            {
+                // 从全局模板库载入为新方案
+                Find.WindowStack.Add(new Dialog_SurgeryTemplates(
+                    isCustomPolicy ? SelectedPolicy : null,
+                    template =>
+                    {
+                        if (storage == null)
+                        {
+                            return;
+                        }
+
+                        SurgeryPolicy local = storage.ImportPolicy(template);
+                        if (local != null)
+                        {
+                            SelectedPolicy = local;
+                        }
+                    },
+                    false));
+            }
+
+            if (!isCustomPolicy)
+            {
+                return;
+            }
+
+            Rect loadRect = new Rect(loadAsNewRect.x - TemplateButtonGap - TemplateButtonWidth, y,
+                TemplateButtonWidth, TemplateButtonHeight);
+            if (Widgets.ButtonText(loadRect, "SurgeryPolicy_Load".Translate()))
+            {
+                // 从全局模板库载入并覆盖当前选中方案
+                Find.WindowStack.Add(new Dialog_SurgeryTemplates(
+                    SelectedPolicy,
+                    template =>
+                    {
+                        SurgeryPolicy copy = template.Clone();
+                        int removedRecipes = copy.RecipeFilter.RepairCopy(out bool raceMissing);
+
+                        SelectedPolicy.RecipeFilter = copy.RecipeFilter;
+                        SelectedPolicy.MarkDirty();
+                        storage.RefreshDirtyPolicies();
+
+                        if (raceMissing)
+                        {
+                            Messages.Message("SurgeryPolicy_Templates_RaceMissing".Translate(),
+                                MessageTypeDefOf.CautionInput, false);
+                        }
+
+                        if (removedRecipes > 0)
+                        {
+                            Messages.Message("SurgeryPolicy_Templates_RecipesMissing".Translate(removedRecipes),
+                                MessageTypeDefOf.CautionInput, false);
+                        }
+                    },
+                    false));
+            }
+
+            Rect saveRect = new Rect(loadRect.x - TemplateButtonGap - TemplateButtonWidth, y,
+                TemplateButtonWidth, TemplateButtonHeight);
+            if (Widgets.ButtonText(saveRect, "SurgeryPolicy_Save".Translate()))
+            {
+                // 打开保存弹窗，把当前方案存入全局模板库
+                Find.WindowStack.Add(new Dialog_SurgeryTemplates(SelectedPolicy, null, true));
+            }
+        }
+        finally
+        {
+            Text.Font = prevFont;
+        }
     }
 
     public override void PreOpen()
@@ -99,6 +198,8 @@ public class Dialog_ManageSurgeryPolicies(SurgeryPolicy policy) : Dialog_ManageP
             float textHeight = Text.CalcHeight(text, rect.width - 10f);
             Rect labelRect = new Rect(rect.x + 5f, rect.y + 5f, rect.width - 10f, textHeight);
             Widgets.Label(labelRect, text);
+            Text.Font = GameFont.Small;
+            Text.WordWrap = true;
             return;
         }
 
@@ -110,6 +211,8 @@ public class Dialog_ManageSurgeryPolicies(SurgeryPolicy policy) : Dialog_ManageP
             float textHeight = Text.CalcHeight(text, rect.width - 10f);
             Rect labelRect = new Rect(rect.x + 5f, rect.y + 5f, rect.width - 10f, textHeight);
             Widgets.Label(labelRect, text);
+            Text.Font = GameFont.Small;
+            Text.WordWrap = true;
             return;
         }
 

@@ -78,11 +78,13 @@
         <Compile Include="PrisonerManagementPanelMod.cs" />
         <Compile Include="Structure\PawnSurgeryPolicyPair.cs" />
         <Compile Include="Surgery\Dialog_ManageSurgeryPolicies.cs" />
+        <Compile Include="Surgery\Dialog_SurgeryTemplates.cs" />
         <Compile Include="Surgery\PawnSurgeryPolicyStorage.cs" />
         <Compile Include="Surgery\RecipeFilter.cs" />
         <Compile Include="Surgery\RecipeFilterUI.cs" />
         <Compile Include="Surgery\SurgeryApplyMode.cs" />
         <Compile Include="Surgery\SurgeryPolicy.cs" />
+        <Compile Include="Surgery\SurgeryTemplateLibrary.cs" />
         <Compile Include="PrisonerManagementPanelSettings.cs" />
         <Compile Include="Properties\AssemblyInfo.cs"/>
         <Compile Include="Structure\RecipeFilterItem.cs" />

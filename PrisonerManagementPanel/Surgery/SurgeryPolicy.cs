@@ -63,4 +63,14 @@ public class SurgeryPolicy : Policy
     {
         IsDirty = false;
     }
+
+    // 深拷贝
+    public SurgeryPolicy Clone()
+    {
+        return new SurgeryPolicy(id, label)
+        {
+            RecipeFilter = RecipeFilter.Clone(),
+            IsDirty = false
+        };
+    }
 }

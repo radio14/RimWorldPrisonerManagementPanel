@@ -1,8 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <ManageSurgeryPolicies>管理手術方案</ManageSurgeryPolicies>
     <SurgeryPolicy_TitleKey>手術方案</SurgeryPolicy_TitleKey>
     <SurgeryPolicy_TipKey>建立與管理方案範本，以控制俘虜接受的手術清單。</SurgeryPolicy_TipKey>
+    <SurgeryPolicy_LoadAsNew>載入為新配置</SurgeryPolicy_LoadAsNew>
+    <SurgeryPolicy_Load>載入</SurgeryPolicy_Load>
+    <SurgeryPolicy_Save>儲存</SurgeryPolicy_Save>
+    <SurgeryPolicy_Templates_Title>全域配置</SurgeryPolicy_Templates_Title>
+    <SurgeryPolicy_Templates_SaveName>名稱</SurgeryPolicy_Templates_SaveName>
+    <SurgeryPolicy_Templates_Overwrite>覆寫</SurgeryPolicy_Templates_Overwrite>
+    <SurgeryPolicy_Templates_Empty>暫無全域配置</SurgeryPolicy_Templates_Empty>
+    <SurgeryPolicy_Templates_Saved>已儲存至全域配置</SurgeryPolicy_Templates_Saved>
+    <SurgeryPolicy_Templates_Loaded>已載入為新方案</SurgeryPolicy_Templates_Loaded>
+    <SurgeryPolicy_Templates_RaceMissing>該方案依賴的種族目前未載入，已退回為人類</SurgeryPolicy_Templates_RaceMissing>
+    <SurgeryPolicy_Templates_RecipesMissing>該方案有 {0} 個配方依賴未載入的 mod，已跳過</SurgeryPolicy_Templates_RecipesMissing>
+    <SurgeryTemplateFilePath_Label>全域模板檔案路徑</SurgeryTemplateFilePath_Label>
+    <SurgeryTemplateFilePath_Hint>留空使用預設路徑：{0}。可填目錄或完整檔案路徑，填目錄時自動使用預設檔名。</SurgeryTemplateFilePath_Hint>
+    <SurgeryTemplateFilePath_Resolved>目前路徑：{0}</SurgeryTemplateFilePath_Resolved>
+    <SurgeryTemplateFilePath_Problem>路徑無法使用，請檢查目錄是否存在、是否有讀寫權限</SurgeryTemplateFilePath_Problem>
+    <SurgeryPolicy_Templates_LoadFailed>讀取全域模板檔案失敗，請檢查路徑和檔案權限</SurgeryPolicy_Templates_LoadFailed>
+    <SurgeryPolicy_Templates_SaveFailed>儲存全域模板檔案失敗，請檢查路徑和寫入權限</SurgeryPolicy_Templates_SaveFailed>
     <SurgeryPolicy_Info>為俘虜指派手術方案：建立新方案或選擇現有方案。\n手術方案是一次性操作。指派後，俘虜將依照方案進行手術。\n手術完成後，方案標記會保留，但不會重複執行，除非方案本身被修改。\n特殊方案\n無方案：不安排任何手術。\n清除所有手術：移除該俘虜手術清單中的所有待執行手術。不影響當前正在進行的手術。</SurgeryPolicy_Info>
     <SurgeryPolicy_ClearPolicy>清除所有手術</SurgeryPolicy_ClearPolicy>
     <SurgeryPolicy_NonePolicy_Info>此方案為系統預設方案，不安排任何手術</SurgeryPolicy_NonePolicy_Info>

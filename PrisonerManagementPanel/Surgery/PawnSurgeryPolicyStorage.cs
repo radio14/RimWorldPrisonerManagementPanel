@@ -373,17 +373,6 @@ namespace PrisonerManagementPanel.Surgery
                 _policyToPawnsMap = new Dictionary<SurgeryPolicy, HashSet<Pawn>>();
             }
 
-            // 检查 pawn 的种族 和 policy 是否匹配 且 不是 NonePolicy 不是 ClearPolicy
-            if (policy != null && !IsNullPolicy(policy) && !IsClearPolicy(policy) &&
-                !RaceUtils.IsRaceMatch(pawn.def, policy.RecipeFilter.Race))
-            {
-                Messages.Message($"{pawn.Name} ({"Race".Translate()}: {pawn.def.LabelCap})" +
-                                 $"{policy.label} ({"Race".Translate()}: {policy.RecipeFilter.Race?.LabelCap ?? "None".Translate()})" +
-                                 $"{"SurgeryRace_UnableToSet".Translate()}"
-                    , MessageTypeDefOf.CautionInput);
-                return false;
-            }
-
             _pawnPolicies.TryGetValue(pawn, out SurgeryPolicy oldPolicy);
             if (oldPolicy != null && _policyToPawnsMap.TryGetValue(oldPolicy, out HashSet<Pawn> oldPawns))
             {
@@ -573,6 +562,51 @@ namespace PrisonerManagementPanel.Surgery
             return policy;
         }
 
+        // 从全局模板导入为本地方案（深拷贝，分配新的本地 id，重名自动加序号）
+        // 只在拷贝上做缺失 Def 的修复，原始全局模板不被修改
+        public SurgeryPolicy ImportPolicy(SurgeryPolicy template)
+        {
+            if (template == null)
+            {
+                return null;
+            }
+
+            SurgeryPolicy copy = template.Clone();
+            int removedRecipes = copy.RecipeFilter.RepairCopy(out bool raceMissing);
+
+            int maxId = GetAllSurgeryPolicy()
+                .Where(p => p != null)
+                .Select(p => p.id)
+                .DefaultIfEmpty(0)
+                .Max();
+            copy.id = maxId + 1;
+
+            string baseLabel = template.label;
+            string label = baseLabel;
+            int suffix = 2;
+            while (GetAllSurgeryPolicy().Any(p => p != null && p.label == label))
+            {
+                label = $"{baseLabel} ({suffix++})";
+            }
+
+            copy.label = label;
+            AddSurgeryPolicy(copy);
+
+            if (raceMissing)
+            {
+                Messages.Message("SurgeryPolicy_Templates_RaceMissing".Translate(),
+                    MessageTypeDefOf.CautionInput, false);
+            }
+
+            if (removedRecipes > 0)
+            {
+                Messages.Message("SurgeryPolicy_Templates_RecipesMissing".Translate(removedRecipes),
+                    MessageTypeDefOf.CautionInput, false);
+            }
+
+            return copy;
+        }
+
         public void UpdatePawnMedicalBills(Pawn pawn, SurgeryPolicy policy)
         {
             if (policy == null)
@@ -580,7 +614,8 @@ namespace PrisonerManagementPanel.Surgery
                 return;
             }
 
-            ThingDef race = policy.RecipeFilter.Race ?? RaceUtils.DefaultRace();
+            // 按囚犯自己的种族解析部位/过滤配方（方案可跨种族使用，不适用的内容自动跳过）
+            ThingDef race = pawn?.def ?? policy.RecipeFilter.Race ?? RaceUtils.DefaultRace();
 
             if (!ShouldApplyPolicy(pawn))
             {
@@ -618,7 +653,11 @@ namespace PrisonerManagementPanel.Surgery
                     {
                         foreach (BodyPartRecord part in selectedPartsWithRace)
                         {
-                            HealthCardUtility.CreateSurgeryBill(pawn, item.Recipe, part);
+                            // 配方对当前囚犯/部位不适用时自动跳过（跨种族使用时过滤）
+                            if (item.Recipe.AvailableOnNow((Thing)pawn, part))
+                            {
+                                HealthCardUtility.CreateSurgeryBill(pawn, item.Recipe, part);
+                            }
                         }
                     }
                     else
@@ -648,17 +687,7 @@ namespace PrisonerManagementPanel.Surgery
 
             foreach (Pawn pawn in pawns)
             {
-                // 检查 pawn 的种族 和 policy 是否匹配 且 不是 NonePolicy 不是 ClearPolicy
-                if (!RaceUtils.IsRaceMatch(pawn.def, policy.RecipeFilter.Race) && !IsNullPolicy(policy) &&
-                    !IsClearPolicy(policy))
-                {
-                    Messages.Message($"{pawn.Name} ({"Race".Translate()}: {pawn.def.LabelCap})" +
-                                     $"{policy.label} ({"Race".Translate()}: {policy.RecipeFilter.Race?.LabelCap ?? "None".Translate()})" +
-                                     $"{"SurgeryRace_UnableToSet".Translate()}"
-                        , MessageTypeDefOf.CautionInput);
-                    SetPawnSurgeryPolicy(pawn, NonePolicy);
-                    return;
-                }
+                // 不再按种族阻止：应用时由 UpdatePawnMedicalBills 按囚犯种族自动过滤
                 UpdatePawnMedicalBills(pawn, policy);
             }
         }

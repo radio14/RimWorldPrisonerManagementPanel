@@ -1,8 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <ManageSurgeryPolicies>Manage Surgery Policies</ManageSurgeryPolicies>
     <SurgeryPolicy_TitleKey>Surgery Policy</SurgeryPolicy_TitleKey>
     <SurgeryPolicy_TipKey>Create and manage policy templates to control the surgical procedures for prisoners.</SurgeryPolicy_TipKey>
+    <SurgeryPolicy_LoadAsNew>Load as new policy</SurgeryPolicy_LoadAsNew>
+    <SurgeryPolicy_Load>Load</SurgeryPolicy_Load>
+    <SurgeryPolicy_Save>Save</SurgeryPolicy_Save>
+    <SurgeryPolicy_Templates_Title>Global Templates</SurgeryPolicy_Templates_Title>
+    <SurgeryPolicy_Templates_SaveName>Name</SurgeryPolicy_Templates_SaveName>
+    <SurgeryPolicy_Templates_Overwrite>Overwrite</SurgeryPolicy_Templates_Overwrite>
+    <SurgeryPolicy_Templates_Empty>No global templates</SurgeryPolicy_Templates_Empty>
+    <SurgeryPolicy_Templates_Saved>Saved to global templates</SurgeryPolicy_Templates_Saved>
+    <SurgeryPolicy_Templates_Loaded>Loaded as new policy</SurgeryPolicy_Templates_Loaded>
+    <SurgeryPolicy_Templates_RaceMissing>The race this policy depends on is not loaded; fell back to Human</SurgeryPolicy_Templates_RaceMissing>
+    <SurgeryPolicy_Templates_RecipesMissing>{0} recipe(s) in this policy depend on unloaded mods and were skipped</SurgeryPolicy_Templates_RecipesMissing>
+    <SurgeryTemplateFilePath_Label>Global template file path</SurgeryTemplateFilePath_Label>
+    <SurgeryTemplateFilePath_Hint>Leave empty to use default: {0}. A folder or a full file path is accepted; a folder uses the default file name.</SurgeryTemplateFilePath_Hint>
+    <SurgeryTemplateFilePath_Resolved>Current path: {0}</SurgeryTemplateFilePath_Resolved>
+    <SurgeryTemplateFilePath_Problem>Path is not usable; check that the folder exists and is readable/writable</SurgeryTemplateFilePath_Problem>
+    <SurgeryPolicy_Templates_LoadFailed>Failed to load the global template file; check the path and file permissions</SurgeryPolicy_Templates_LoadFailed>
+    <SurgeryPolicy_Templates_SaveFailed>Failed to save the global template file; check the path and write permissions</SurgeryPolicy_Templates_SaveFailed>
     <SurgeryPolicy_Info>Assign a surgery policy to the prisoner: Create a new policy or select an existing one. \n Surgery policies are one-time procedures. Once assigned, the prisoner will undergo the surgeries in the policy. \n After completion, the policy remains marked but will not be repeated, unless the policy itself is modified. \n\n Special Policies: \n None Policy: Schedule no surgeries. \n Clear All Surgeries: Removes all pending surgeries from this prisoner's surgery list. Does not affect surgeries currently in progress.</SurgeryPolicy_Info>
     <SurgeryPolicy_ClearPolicy>Clear All Surgeries</SurgeryPolicy_ClearPolicy>
     <SurgeryPolicy_NonePolicy_Info>This policy is a system preset policy. No surgeries will be scheduled for this prisoner.</SurgeryPolicy_NonePolicy_Info>

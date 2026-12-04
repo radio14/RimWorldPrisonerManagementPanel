@@ -38,9 +38,8 @@ public static class GeneAllocator
             // 查找第一个符合条件的囚犯
             var prisoner = prisoners.FirstOrDefault(pawn =>
                 (bool)availableExtractor.CanAcceptPawn(pawn) &&
-                HasGene(pawn) &&
-                !IsPawnSelectedByOtherExtractor(pawn, geneExtractors) &&
-                !pawn.health.hediffSet.HasHediff(HediffDefOf.XenogermReplicating));
+                IsEligibleForExtraction(pawn) &&
+                !IsPawnSelectedByOtherExtractor(pawn, geneExtractors));
 
             if (prisoner != null)
             {
@@ -87,8 +86,7 @@ public static class GeneAllocator
         // 遍历每个囚犯，为囚犯寻找可用的提取器
         foreach (var prisoner in prisoners)
         {
-            if (!HasGene(prisoner) || 
-                prisoner.health.hediffSet.HasHediff(HediffDefOf.XenogermReplicating))
+            if (!IsEligibleForExtraction(prisoner))
             {
                 pawnIds += 1;
                 continue;
@@ -124,6 +122,31 @@ public static class GeneAllocator
     private static bool HasGene(Pawn pawn)
     {
         return GeneUtils.HasAnyGeneFromList(pawn, GeneExtractionStorage.Instance.GetSelectedGenes());
+    }
+
+    // 判断囚犯当前是否适合被提取基因
+    private static bool IsEligibleForExtraction(Pawn pawn)
+    {
+        if (pawn == null || pawn.Dead || !HasGene(pawn))
+        {
+            return false;
+        }
+
+        var hediffSet = pawn.health.hediffSet;
+
+        // 基因重构中：此时提取基因会直接杀死此人（游戏机制）
+        if (hediffSet.HasHediff(HediffDefOf.XenogermReplicating))
+        {
+            return false;
+        }
+
+        // 基因缺失休克：刚被移除基因后的 2 天虚弱期，重复提取会不断叠加导致伤亡
+        if (hediffSet.HasHediff(HediffDefOf.XenogermLossShock))
+        {
+            return false;
+        }
+
+        return true;
     }
 
     private static bool CanStart()

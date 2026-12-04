@@ -5,11 +5,18 @@ using Verse;
 
 namespace PrisonerManagementPanel.PrisonerInteraction;
 
-public class RaceGenderInteractionMode
+public class RaceGenderInteractionMode : IExposable
 {
     public ThingDef Race;
     public Gender Gender;
     public PrisonerInteractionModeDef Mode;
+
+    public void ExposeData()
+    {
+        Scribe_Defs.Look(ref Race, "race");
+        Scribe_Values.Look(ref Gender, "gender", Gender.Male);
+        Scribe_Defs.Look(ref Mode, "mode");
+    }
 }
 
 [StaticConstructorOnStartup]
@@ -120,6 +127,12 @@ public class PrisonerInteractionSettingStorage : GameComponent
         _raceGenderCache = new Dictionary<ThingDef, Dictionary<Gender, PrisonerInteractionModeDef>>();
         foreach (var item in _raceGenderInteractionModesList)
         {
+            // 读档时 Def 可能已失效（种族 mod 被移除等），跳过避免空 key 抛异常
+            if (item == null || item.Race == null)
+            {
+                continue;
+            }
+
             if (!_raceGenderCache.TryGetValue(item.Race, out var genderDict))
             {
                 genderDict = new Dictionary<Gender, PrisonerInteractionModeDef>();

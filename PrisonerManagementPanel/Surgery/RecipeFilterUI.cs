@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using PrisonerManagementPanel.Structure;
@@ -10,22 +9,16 @@ using Verse.Sound;
 
 namespace PrisonerManagementPanel.Surgery
 {
+    // 移植自独立 SurgeryPolicy mod 的配方列表 UI：
+    // 右侧列表改为平铺展示（身体部位配方逐行展开），搜索同时匹配配方名与部位名，
+    // 整行点击添加；左侧已选列表带悬停高亮与删除图标。
     public static class RecipeFilterUI
     {
-        private static float viewHeight;
-
-        private static readonly string[] ApplyModeLabels = Enum.GetValues(typeof(SurgeryApplyMode))
-            .Cast<SurgeryApplyMode>()
-            .Select(m => m.ToString().CapitalizeFirst())
-            .ToArray();
-
         public class UIState
         {
-            public Vector2 scrollPosition;
             public Vector2 leftScrollPosition;
             public Vector2 rightScrollPosition;
-            public QuickSearchWidget quickSearch = new QuickSearchWidget();
-            public RecipeDef expandedRecipe;
+            public readonly QuickSearchWidget quickSearch = new QuickSearchWidget();
         }
 
         // 已选择的配方
@@ -47,7 +40,8 @@ namespace PrisonerManagementPanel.Surgery
 
             // 计算内容高度（只计算普通配方和具体部位操作）
             float contentHeight = filter.AllowedItems
-                .Where(item => item.Recipe.defName != "RemoveBodyPart" || item.GetSelectedPartsWithRace(filter.Race).Count > 0)
+                .Where(item =>
+                    item.Recipe.defName != "RemoveBodyPart" || item.GetSelectedPartsWithRace(filter.Race).Count > 0)
                 .Sum(item => 28f);
 
             Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, contentHeight);
@@ -68,7 +62,7 @@ namespace PrisonerManagementPanel.Surgery
                     itemsToRemove.Add(item);
                     continue;
                 }
-                
+
                 // 跳过未选择具体部位的"移除身体部位"项
                 if (item.Recipe.defName == "RemoveBodyPart" && item.GetSelectedPartsWithRace(filter.Race).Count == 0)
                     continue;
@@ -80,25 +74,55 @@ namespace PrisonerManagementPanel.Surgery
 
                 if (displayLabel != null)
                 {
-                    Widgets.Label(rowRect.LeftPart(0.6f), displayLabel);
-
-                    // 删除按钮 - 只收集要删除的项，不立即删除
-                    if (Widgets.ButtonText(rowRect.RightPart(0.2f), "×"))
-                    {
-                        itemsToRemove.Add(item);
-                        SoundDefOf.Click.PlayOneShotOnCamera();
-                    }
+                    // 绘制带有删除图标的配方项
+                    DrawSelectedRecipeWithIcon(rowRect, displayLabel, item, itemsToRemove);
                 }
             }
 
             listing.End();
-            Widgets.EndScrollView(); // 确保 EndScrollView 被调用
+            Widgets.EndScrollView();
 
             // 在枚举结束后删除项
             foreach (var item in itemsToRemove)
             {
                 filter.RemoveItem(item);
             }
+        }
+
+        private static void DrawSelectedRecipeWithIcon(Rect rect, string label, RecipeFilterItem item,
+            List<RecipeFilterItem> itemsToRemove)
+        {
+            // 绘制高亮效果
+            Widgets.DrawHighlightIfMouseover(rect);
+
+            // 绘制标签
+            Rect labelRect = new Rect(
+                rect.x + 10f,
+                rect.y,
+                rect.width - 44f,
+                rect.height
+            );
+
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(labelRect, label);
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            // 绘制删除图标
+            Rect deleteIconRect = new Rect(
+                rect.x + rect.width - 24f,
+                rect.y + (rect.height - 24f) / 2f,
+                24f,
+                24f
+            );
+
+            if (Widgets.ButtonImage(deleteIconRect, TexButton.Delete))
+            {
+                itemsToRemove.Add(item);
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+
+            // 整行点击无操作（避免意外删除）
+            Widgets.ButtonInvisible(rect, false);
         }
 
         // 全部
@@ -120,8 +144,7 @@ namespace PrisonerManagementPanel.Surgery
             Rect listRect = new Rect(rect.x + 5f, rect.y + 30f, rect.width - 10f, rect.height - 35f);
 
             // 计算内容高度
-            float contentHeight = CalculateAllRecipesHeight(state.quickSearch.filter, forceHiddenDefs);
-            // float contentHeight = CalculateAllRecipesHeight(state.quickSearch.filter, forceHiddenDefs, state.expandedRecipe);
+            float contentHeight = CalculateAllRecipesHeight(state.quickSearch.filter, forceHiddenDefs, filter);
             Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, contentHeight);
 
             Widgets.BeginScrollView(listRect, ref state.rightScrollPosition, viewRect);
@@ -129,114 +152,72 @@ namespace PrisonerManagementPanel.Surgery
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(viewRect);
 
+            DrawFlatRecipeList(listing, state, filter, policy, forceHiddenDefs);
+
+            listing.End();
+            Widgets.EndScrollView();
+        }
+
+        private static void DrawFlatRecipeList(Listing_Standard listing, UIState state, RecipeFilter filter,
+            SurgeryPolicy policy, IEnumerable<RecipeDef> forceHiddenDefs)
+        {
             foreach (RecipeDef recipe in PawnSurgeryPolicyStorage.AllRecipes)
             {
                 // 过滤隐藏项
                 if (forceHiddenDefs != null && forceHiddenDefs.Contains(recipe))
                     continue;
 
-                // 搜索过滤
-                if (state.quickSearch.filter.Active && !state.quickSearch.filter.Matches(recipe.LabelCap))
-                    continue;
-
-                listing.Gap(4f);
-                Rect rowRect = listing.GetRect(24f);
-
-                // 显示配方名称
-                Widgets.Label(rowRect.LeftPart(0.7f), recipe.LabelCap);
                 if (recipe.defName == "RemoveBodyPart" ||
                     recipe.targetsBodyPart && recipe.appliedOnFixedBodyParts.Count != 0)
                 {
-                    // 特殊处理：点击时不添加，而是展开部位选择
-                    if (Widgets.ButtonText(rowRect.RightPart(0.3f),
-                            state.expandedRecipe == recipe
-                                ? "SurgeryPolicy_List_Collapse".Translate()
-                                : "SurgeryPolicy_List_Expand".Translate()))
-                    {
-                        state.expandedRecipe = (state.expandedRecipe == recipe) ? null : recipe;
-                        SoundDefOf.Click.PlayOneShotOnCamera();
-                    }
-
-                    // 展开部位选择
-                    if (state.expandedRecipe == recipe)
-                    {
-                        listing.Gap(4f);
-                        DoBodyPartSelection(filter, listing, recipe, policy);
-                    }
+                    // 对于需要选择身体部位的配方，显示所有可能的身体部位选项
+                    DrawBodyPartOptions(listing, recipe, filter, policy, state.quickSearch.filter);
                 }
                 else
                 {
+                    // 搜索过滤（普通配方）
+                    if (state.quickSearch.filter.Active && !state.quickSearch.filter.Matches(recipe.LabelCap))
+                        continue;
+
                     // 普通配方直接添加
-                    if (Widgets.ButtonText(rowRect.RightPart(0.3f), "+"))
-                    {
-                        filter.AddItem(new RecipeFilterItem { Recipe = recipe });
-                        policy.MarkDirty();
-                        SoundDefOf.Click.PlayOneShotOnCamera();
-                    }
+                    listing.Gap(4f);
+                    Rect rowRect = listing.GetRect(24f);
+
+                    // 绘制带有图标的配方项
+                    DrawRecipeWithIcon(rowRect, recipe, filter, policy);
                 }
             }
-
-            listing.End();
-            Widgets.EndScrollView();
         }
-        
-        // private static float CalculateAllRecipesHeight(
-        //     QuickSearchFilter searchFilter,
-        //     IEnumerable<RecipeDef> forceHiddenDefs,
-        //     RecipeDef expandedRecipe) // 新增参数
-        // {
-        //     float height = 0f;
-        //
-        //     foreach (RecipeDef recipe in PawnSurgeryPolicyStorage.AllRecipes)
-        //     {
-        //         if (forceHiddenDefs != null && forceHiddenDefs.Contains(recipe))
-        //             continue;
-        //
-        //         if (searchFilter.Active && !searchFilter.Matches(recipe.LabelCap))
-        //             continue;
-        //
-        //         // 基础行高度
-        //         height += 28f;
-        //
-        //         // 只有当前配方是展开的，并且有固定身体部位时才加上子项高度
-        //         if (recipe == expandedRecipe && recipe.appliedOnFixedBodyParts.Count > 0)
-        //         {
-        //             height += 28f * recipe.appliedOnFixedBodyParts.Count;
-        //         }
-        //     }
-        //
-        //     return height;
-        // }
 
-        private static float CalculateAllRecipesHeight(
-            QuickSearchFilter searchFilter,
-            IEnumerable<RecipeDef> forceHiddenDefs)
+        private static void DrawRecipeWithIcon(Rect rect, RecipeDef recipe, RecipeFilter filter, SurgeryPolicy policy)
         {
-            float height = 0f;
-        
-            foreach (RecipeDef recipe in PawnSurgeryPolicyStorage.AllRecipes)
+            // 绘制高亮效果
+            Widgets.DrawHighlightIfMouseover(rect);
+
+            // 绘制标签
+            Rect labelRect = new Rect(
+                10,
+                rect.y,
+                rect.width - 60f,
+                rect.height
+            );
+
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(labelRect, recipe.LabelCap);
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            // 处理点击事件
+            if (Widgets.ButtonInvisible(rect, false))
             {
-                if (forceHiddenDefs != null && forceHiddenDefs.Contains(recipe))
-                    continue;
-        
-                if (searchFilter.Active && !searchFilter.Matches(recipe.LabelCap))
-                    continue;
-        
-                if (recipe.appliedOnFixedBodyParts.Count > 0)
-                {
-                    height += 28f * recipe.appliedOnFixedBodyParts.Count;
-                }
-        
-                height += 28f; // 每行高度
+                filter.AddItem(new RecipeFilterItem { Recipe = recipe });
+                policy.MarkDirty();
+                SoundDefOf.Click.PlayOneShotOnCamera();
             }
-        
-            return height;
         }
 
-        private static void DoBodyPartSelection(RecipeFilter filter, Listing_Standard listing, RecipeDef recipe,
-            SurgeryPolicy policy)
+        private static void DrawBodyPartOptions(Listing_Standard listing, RecipeDef recipe, RecipeFilter filter,
+            SurgeryPolicy policy, QuickSearchFilter searchFilter)
         {
-            // 使用选中的种族获取身体部位
             ThingDef selectedRace = filter.Race;
             IEnumerable<BodyPartRecord> bodyParts = BodyPartUtils.GetAllBodyPartsForRace(selectedRace);
 
@@ -249,24 +230,17 @@ namespace PrisonerManagementPanel.Surgery
                     {
                         continue;
                     }
-                    
+
+                    // 搜索过滤（包含身体部位名称）
+                    string combinedLabel = $"{recipe.LabelCap}({part.LabelCap})";
+                    if (searchFilter.Active && !searchFilter.Matches(combinedLabel))
+                        continue;
+
                     listing.Gap(4f);
                     Rect partRect = listing.GetRect(24f);
 
-                    // 部位名称
-                    Widgets.Label(partRect.LeftPart(0.7f), part.LabelCap);
-
-                    // 添加按钮
-                    if (Widgets.ButtonText(partRect.RightPart(0.3f), "+"))
-                    {
-                        // 创建新的配方项（每个部位单独添加）
-                        RecipeFilterItem addItem = new RecipeFilterItem();
-                        addItem.Recipe = recipe;
-                        addItem.SetSelectedParts(new List<BodyPartRecord> { part });
-                        filter.AddItem(addItem);
-                        policy.MarkDirty();
-                        SoundDefOf.Click.PlayOneShotOnCamera();
-                    }
+                    // 显示配方名称+身体部位名称
+                    DrawBodyPartRecipeWithIcon(partRect, recipe, part, combinedLabel, filter, policy);
                 }
 
                 return;
@@ -277,22 +251,127 @@ namespace PrisonerManagementPanel.Surgery
                 // 检查部位是否适用当前配方
                 if (IsPartValidForRecipe(recipe, part))
                 {
+                    // 搜索过滤（包含身体部位名称）
+                    string combinedLabel = $"{recipe.LabelCap}({part.LabelCap})";
+                    if (searchFilter.Active && !searchFilter.Matches(combinedLabel))
+                        continue;
+
                     listing.Gap(4f);
                     Rect partRect = listing.GetRect(24f);
 
-                    Widgets.Label(partRect.LeftPart(0.7f), part.LabelCap);
-
-                    if (Widgets.ButtonText(partRect.RightPart(0.3f), "+"))
-                    {
-                        RecipeFilterItem addItem = new RecipeFilterItem();
-                        addItem.Recipe = recipe;
-                        addItem.SetSelectedParts(new List<BodyPartRecord> { part });
-                        filter.AddItem(addItem);
-                        policy.MarkDirty();
-                        SoundDefOf.Click.PlayOneShotOnCamera();
-                    }
+                    DrawBodyPartRecipeWithIcon(partRect, recipe, part, combinedLabel, filter, policy);
                 }
             }
+        }
+
+        private static void DrawBodyPartRecipeWithIcon(Rect rect, RecipeDef recipe, BodyPartRecord part, string label,
+            RecipeFilter filter, SurgeryPolicy policy)
+        {
+            // 绘制高亮效果
+            Widgets.DrawHighlightIfMouseover(rect);
+
+            // 绘制标签
+            Rect labelRect = new Rect(
+                10,
+                rect.y,
+                rect.width,
+                rect.height
+            );
+
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(labelRect, label);
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            // 处理点击事件
+            if (Widgets.ButtonInvisible(rect, false))
+            {
+                // 创建新的配方项（每个部位单独添加）
+                RecipeFilterItem addItem = new RecipeFilterItem();
+                addItem.Recipe = recipe;
+                addItem.SetSelectedParts(new List<BodyPartRecord> { part });
+                filter.AddItem(addItem);
+                policy.MarkDirty();
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+        }
+
+        private static float CalculateAllRecipesHeight(
+            QuickSearchFilter searchFilter,
+            IEnumerable<RecipeDef> forceHiddenDefs,
+            RecipeFilter filter)
+        {
+            HashSet<RecipeDef> hiddenDefsSet = forceHiddenDefs?.ToHashSet();
+
+            float height = 0f;
+
+            foreach (RecipeDef recipe in PawnSurgeryPolicyStorage.AllRecipes)
+            {
+                if (hiddenDefsSet != null && hiddenDefsSet.Contains(recipe))
+                    continue;
+
+                // 计算普通配方行高
+                if (recipe.defName != "RemoveBodyPart" &&
+                    (!recipe.targetsBodyPart || recipe.appliedOnFixedBodyParts.Count == 0))
+                {
+                    // 搜索过滤（普通配方）
+                    if (searchFilter.Active && !searchFilter.Matches(recipe.LabelCap))
+                        continue;
+
+                    height += 28f; // 每行高度
+                }
+                else
+                {
+                    // 计算需要选择身体部位的配方高度
+                    ThingDef selectedRace = filter.Race;
+                    IEnumerable<BodyPartRecord> bodyParts = BodyPartUtils.GetAllBodyPartsForRace(selectedRace);
+
+                    int validPartCount = 0;
+                    if (recipe.defName == "RemoveBodyPart")
+                    {
+                        foreach (BodyPartRecord part in bodyParts)
+                        {
+                            // 过滤不可移除的部位
+                            if (BodyPartUtils.IsUnremovable(part))
+                                continue;
+
+                            // 搜索过滤（包含身体部位名称）
+                            string combinedLabel = $"{recipe.LabelCap}({part.LabelCap})";
+                            if (searchFilter.Active && !searchFilter.Matches(combinedLabel))
+                                continue;
+
+                            validPartCount++;
+                        }
+                    }
+                    else
+                    {
+                        foreach (BodyPartRecord part in bodyParts)
+                        {
+                            // 检查部位是否适用当前配方
+                            if (!IsPartValidForRecipe(recipe, part))
+                                continue;
+
+                            // 搜索过滤（包含身体部位名称）
+                            string combinedLabel = $"{recipe.LabelCap}({part.LabelCap})";
+                            if (searchFilter.Active && !searchFilter.Matches(combinedLabel))
+                                continue;
+
+                            validPartCount++;
+                        }
+                    }
+
+                    // 每个有效身体部位一行
+                    height += 28f * validPartCount;
+                }
+
+                // 每个配方之间有一个gap(4f)
+                height += 4f;
+            }
+
+            // 安全冗余
+            if (height > 0)
+                height += 50f;
+
+            return height;
         }
 
         // 检查身体部位是否适用于配方
@@ -313,7 +392,7 @@ namespace PrisonerManagementPanel.Surgery
         }
 
         // 名称显示
-        public static string GetDisplayLabel(RecipeFilterItem item, ThingDef race)
+        private static string GetDisplayLabel(RecipeFilterItem item, ThingDef race)
         {
             if (item == null || item.Recipe == null)
             {

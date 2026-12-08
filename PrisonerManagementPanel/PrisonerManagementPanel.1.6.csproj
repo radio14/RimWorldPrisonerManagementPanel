@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <BaseIntermediateOutputPath>obj16/</BaseIntermediateOutputPath>
+        <MSBuildProjectExtensionsPath>obj16/</MSBuildProjectExtensionsPath>
+    </PropertyGroup>
+    <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+            Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')"/>
+    <PropertyGroup>
+        <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+        <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+        <ProjectGuid>{7965DFF1-63FA-4B6A-B4F6-56442ABD644A}</ProjectGuid>
+        <OutputType>Library</OutputType>
+        <AppDesignerFolder>Properties</AppDesignerFolder>
+        <RootNamespace>PrisonerManagementPanel</RootNamespace>
+        <AssemblyName>PrisonerManagementPanel</AssemblyName>
+        <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+        <FileAlignment>512</FileAlignment>
+        <LangVersion>12</LangVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>full</DebugType>
+        <Optimize>false</Optimize>
+        <OutputPath>..\1.6\Assemblies\</OutputPath>
+        <DefineConstants>DEBUG;TRACE</DefineConstants>
+        <ErrorReport>prompt</ErrorReport>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugType>pdbonly</DebugType>
+        <Optimize>true</Optimize>
+        <OutputPath>..\1.6\Assemblies\</OutputPath>
+        <DefineConstants>TRACE</DefineConstants>
+        <ErrorReport>prompt</ErrorReport>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="0Harmony">
+          <HintPath>..\..\..\1.6\0Harmony.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Assembly-CSharp">
+          <HintPath>..\..\..\1.6\Assembly-CSharp.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="System"/>
+        <Reference Include="System.Core"/>
+        <Reference Include="System.Data"/>
+        <Reference Include="System.Xml"/>
+        <Reference Include="UnityEngine">
+          <HintPath>..\..\..\1.6\UnityEngine.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule">
+          <HintPath>..\..\..\1.6\UnityEngine.CoreModule.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="UnityEngine.IMGUIModule">
+          <HintPath>..\..\..\1.6\UnityEngine.IMGUIModule.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="UnityEngine.TextRenderingModule">
+          <HintPath>..\..\..\1.6\UnityEngine.TextRenderingModule.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Include="ColumnWorker\PawnColumnWorker_Bloodfeed.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_GeneExtraction.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_HemogenForm.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_PrisonBreakMTBDays.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_PrisonerInteraction.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_RecruitmentResistance.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_SlavePrice.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_Strip.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_Surgery.cs" />
+        <Compile Include="GeneExtraction\GeneAllocator.cs" />
+        <Compile Include="GeneExtraction\Dialog_ManageGeneExtract.cs" />
+        <Compile Include="GeneExtraction\GeneExtractionScheduler.cs" />
+        <Compile Include="GeneExtraction\GeneExtractionScheduler_CheckInterval.cs" />
+        <Compile Include="GeneExtraction\GeneExtractionStorage.cs" />
+        <Compile Include="MainTabWindow_PrisonersTab.cs" />
+        <Compile Include="Patch\SetGuestStatus_Patch.cs" />
+        <Compile Include="PrisonerInteraction\Dialog_ManagePrisonerInteraction.cs" />
+        <Compile Include="PrisonerInteraction\PrisonerInteractionSettingStorage.cs" />
+        <Compile Include="PrisonerInteraction\PrisonerInteractionSettingMode.cs" />
+        <Compile Include="PrisonerManagementPanelMod.cs" />
+        <Compile Include="Structure\PawnSurgeryPolicyPair.cs" />
+        <Compile Include="Surgery\Dialog_ManageSurgeryPolicies.cs" />
+        <Compile Include="Surgery\Dialog_SurgeryTemplates.cs" />
+        <Compile Include="Surgery\PawnSurgeryPolicyStorage.cs" />
+        <Compile Include="Surgery\RecipeFilter.cs" />
+        <Compile Include="Surgery\RecipeFilterUI.cs" />
+        <Compile Include="Surgery\SurgeryApplyMode.cs" />
+        <Compile Include="Surgery\SurgeryPolicy.cs" />
+        <Compile Include="Surgery\SurgeryTemplateLibrary.cs" />
+        <Compile Include="PrisonerManagementPanelSettings.cs" />
+        <Compile Include="Properties\AssemblyInfo.cs"/>
+        <Compile Include="Structure\RecipeFilterItem.cs" />
+        <Compile Include="Utils\BodyPartUtils.cs" />
+        <Compile Include="Utils\GeneUtils.cs" />
+        <Compile Include="Utils\PawnColumnWorkerUtils.cs" />
+        <Compile Include="Utils\PrisonerInteractionUtils.cs" />
+        <Compile Include="Utils\RaceUtils.cs" />
+        <Compile Include="Utils\HarmonyUtils.cs" />
+        <Compile Include="Utils\Pmp_TabDrawer.cs" />
+    </ItemGroup>
+    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+    <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+         Other similar extension points exist, see Microsoft.Common.targets.
+    <Target Name="BeforeBuild">
+    </Target>
+    <Target Name="AfterBuild">
+    </Target>
+    -->
+
+</Project>

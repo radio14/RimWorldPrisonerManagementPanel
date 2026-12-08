@@ -1,5 +1,19 @@
 # 待开发清单
 
+## 工程
+
+- [ ] **迁移到 .NET 10（net10.0，SDK 风格 csproj）**
+  - 背景：1.7 游戏运行时已是 .NET 10（自带 coreclr/hostfxr/runtimeconfig），`Assembly-CSharp` 与 `0Harmony` 均为 `NETCoreApp,Version=v10.0`。
+  - 现状：本项目仍是 net481 旧格式 csproj，靠 .NET 10 兼容加载；一旦代码碰 `System.Reflection.Assembly` 这类类型就会撞 CS1705（门面版本冲突）。
+  - 参照：SurgeryPolicy 已于 2026-12-05 完成同样迁移（SDK 风格 + `net10.0` + `dotnet build`，0 警告）。
+  - 要点：
+    - `<TargetFramework>net10.0</TargetFramework>`，去掉 System/System.Core/System.Data/System.Xml 旧框架引用；
+    - `GenerateAssemblyInfo=false`（保留手写 `Properties/AssemblyInfo.cs`）；
+    - `AppendTargetFrameworkToOutputPath=false`、`GenerateDependencyFile=false`；
+    - OutputPath 指向 `1.7/Assemblies`，游戏引用（Assembly-CSharp/0Harmony/Waylith.UnityCompat/UnityStubs）全部 `Private=false`；
+    - `1.6` 目录保持 net481 旧工具链单独构建，不要跟着迁。
+  - 前置：本机已装 .NET SDK 10.0.404（winget `Microsoft.DotNet.SDK.10`）。
+
 ## 功能
 
 - [ ] **转化完成后自动招募（Convert after-action）**

@@ -13,6 +13,11 @@ namespace PrisonerManagementPanel.ColumnWorker
     {
         public override int GetMinWidth(PawnTable table) => Mathf.Max(base.GetMinWidth(table), 180);
 
+        public override int GetMinHeaderHeight(PawnTable table)
+        {
+            return Mathf.Max(base.GetMinHeaderHeight(table), 65);
+        }
+
         public override void DoHeader(Rect rect, PawnTable table)
         {
             base.DoHeader(rect, table);

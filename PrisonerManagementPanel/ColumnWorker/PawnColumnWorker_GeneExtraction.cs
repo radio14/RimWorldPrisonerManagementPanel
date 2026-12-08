@@ -23,25 +23,17 @@ public class PawnColumnWorker_GeneExtraction : PawnColumnWorker
         base.DoHeader(rect, table);
         MouseoverSounds.DoRegion(rect);
 
-        float minWidth = 120f;
-        string buttonText = "GeneExtraction_Policy".Translate();
-        Vector2 textSize = Text.CalcSize(buttonText);
-
-        float buttonWidth = Mathf.Max(minWidth, textSize.x + 20f);
-        float buttonHeight = 32f;
-
-        Rect buttonRect = new Rect(
-            rect.x + (rect.width - buttonWidth) / 2f,
-            rect.y + (rect.height - 65f),
-            buttonWidth,
-            buttonHeight
-        );
-
-        if (Widgets.ButtonText(buttonRect, buttonText))
+        if (Widgets.ButtonText(
+            new Rect(rect.x, rect.y + (rect.height - 65f), Mathf.Min(rect.width, 360f), 32f),
+            "GeneExtraction_Policy".Translate()))
         {
-            // GetGene();
             Find.WindowStack.Add(new Dialog_ManageGeneExtract());
         }
+    }
+
+    public override int GetMinHeaderHeight(PawnTable table)
+    {
+        return Mathf.Max(base.GetMinHeaderHeight(table), 65);
     }
 
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)

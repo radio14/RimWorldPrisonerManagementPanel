@@ -66,7 +66,7 @@ public class PawnColumnWorker_Strip : PawnColumnWorker
 
     private void DoAssignStripButtons(Rect rect, Pawn pawn)
     {
-        Rect rowRect = rect.ContractedBy(2f);
+        Rect rowRect = rect.ContractedBy(0f, 2f);
         if (Widgets.ButtonText(rowRect, GetStripButtonText(pawn)))
         {
             if (pawn.MapHeld != null && pawn.Spawned)

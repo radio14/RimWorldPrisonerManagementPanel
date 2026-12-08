@@ -305,10 +305,9 @@ public class Dialog_ManageSurgeryPolicies(SurgeryPolicy policy) : Dialog_ManageP
                     // 检查选择的种族是否与当前种族不同
                     if (policy.RecipeFilter.Race != race)
                     {
-                        // 如果不同，清空之前选择的身体部位
-                        policy.RecipeFilter.ClearItems();
-                        // 更新选择的种族
+                        // 更新种族，只过滤掉新种族不存在的部位/项，保留仍适用的
                         policy.RecipeFilter.Race = race;
+                        policy.RecipeFilter.FilterItemsForRace(race);
                     }
                     SoundDefOf.Click.PlayOneShotOnCamera();
                 }),

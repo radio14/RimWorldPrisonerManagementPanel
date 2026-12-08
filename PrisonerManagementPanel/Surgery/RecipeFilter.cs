@@ -102,6 +102,21 @@ namespace PrisonerManagementPanel.Surgery
             }
         }
 
+        // 切换种族后：保留仍适用于新种族的项，过滤掉部位不存在的项
+        public void FilterItemsForRace(ThingDef race)
+        {
+            if (_allowedItems == null) return;
+
+            _allowedItems.RemoveAll(item =>
+            {
+                if (item?.Recipe == null) return true;
+                if (!item.Recipe.targetsBodyPart) return false;
+
+                var parts = item.GetSelectedPartsWithRace(race);
+                return parts == null || parts.Count == 0;
+            });
+        }
+
         public void RemoveItem(RecipeFilterItem item)
         {
             if (item == null) return;

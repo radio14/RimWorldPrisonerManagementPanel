@@ -22,6 +22,11 @@
         <defName>GeneExtraction</defName>
         <label>Gene extraction</label>
         <workerClass>PrisonerManagementPanel.ColumnWorker.PawnColumnWorker_GeneExtraction</workerClass>
+        <modExtensions>
+            <li Class="PrisonerManagementPanel.ColumnGroupDefModExtension">
+                <gapAround>true</gapAround>
+            </li>
+        </modExtensions>
         <sortable>true</sortable>
     </PawnColumnDef>
 
@@ -36,6 +41,12 @@
         <defName>PrisonerInteraction</defName>
         <label>Prisoner interaction</label>
         <workerClass>PrisonerManagementPanel.ColumnWorker.PawnColumnWorker_PrisonerInteraction</workerClass>
+        <modExtensions>
+            <li Class="PrisonerManagementPanel.ColumnGroupDefModExtension">
+                <gapAround>true</gapAround>
+            </li>
+        </modExtensions>
+        <sortable>true</sortable>
         <paintable>true</paintable>
     </PawnColumnDef>
 
@@ -54,6 +65,13 @@
     </PawnColumnDef>
 
     <PawnColumnDef>
+        <defName>DaysImprisoned</defName>
+        <label>Time in prison</label>
+        <workerClass>PrisonerManagementPanel.ColumnWorker.PawnColumnWorker_DaysImprisoned</workerClass>
+        <sortable>true</sortable>
+    </PawnColumnDef>
+
+    <PawnColumnDef>
         <defName>Strip</defName>
         <label>Strip</label>
         <workerClass>PrisonerManagementPanel.ColumnWorker.PawnColumnWorker_Strip</workerClass>
@@ -64,5 +82,11 @@
         <defName>Surgery</defName>
         <label>Surgery</label>
         <workerClass>PrisonerManagementPanel.ColumnWorker.PawnColumnWorker_Surgery</workerClass>
+        <modExtensions>
+            <li Class="PrisonerManagementPanel.ColumnGroupDefModExtension">
+                <gapAround>true</gapAround>
+            </li>
+        </modExtensions>
+        <sortable>true</sortable>
     </PawnColumnDef>
 </Defs>

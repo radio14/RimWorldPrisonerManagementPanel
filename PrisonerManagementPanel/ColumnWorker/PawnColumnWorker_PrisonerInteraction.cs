@@ -15,7 +15,7 @@ namespace PrisonerManagementPanel.ColumnWorker
     {
         public override int GetMinWidth(PawnTable table) 
         {
-            return Mathf.Max(base.GetMinWidth(table), PawnColumnWorkerUtils.CalculateMinWidth("PrisonerInteraction"));
+            return Mathf.Max(base.GetMinWidth(table), PawnColumnWorkerUtils.CalculateMinWidth("PrisonerInteraction_DefaultSettings"));
         }
 
         public override void DoHeader(Rect rect, PawnTable table)
@@ -64,6 +64,13 @@ namespace PrisonerManagementPanel.ColumnWorker
                 dragLabel: label,
                 paintable: true
             );
+        }
+
+        public override int Compare(Pawn a, Pawn b)
+        {
+            int orderA = a?.guest?.ExclusiveInteractionMode?.listOrder ?? int.MaxValue;
+            int orderB = b?.guest?.ExclusiveInteractionMode?.listOrder ?? int.MaxValue;
+            return orderA.CompareTo(orderB);
         }
 
         private PrisonerInteractionModeDef GetCurrentMode(Pawn pawn)

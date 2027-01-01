@@ -14,7 +14,16 @@ public static class PawnColumnWorkerUtils
     /// <returns>计算后的最小宽度</returns>
     public static int CalculateMinWidth(string textKey, int minWidth = 30, float padding = 20f)
     {
-        string text = textKey.Translate();
+        return CalculateMinWidthForText(textKey.Translate(), minWidth, padding);
+    }
+
+    public static int CalculateMinWidthForText(string text, int minWidth = 30, float padding = 20f)
+    {
+        if (text.NullOrEmpty())
+        {
+            return minWidth;
+        }
+
         Vector2 textSize = Text.CalcSize(text);
         int requiredWidth = Mathf.CeilToInt(textSize.x + padding);
         return Mathf.Max(minWidth, requiredWidth);

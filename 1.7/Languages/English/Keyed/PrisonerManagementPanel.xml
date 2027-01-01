@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <ManageSurgeryPolicies>Manage Surgery Policies</ManageSurgeryPolicies>
+    <ManageSurgeryPolicies>Manage surgery policies</ManageSurgeryPolicies>
     <SurgeryPolicy_TitleKey>Surgery Policy</SurgeryPolicy_TitleKey>
     <SurgeryPolicy_TipKey>Create and manage policy templates to control the surgical procedures for prisoners.</SurgeryPolicy_TipKey>
     <SurgeryPolicy_LoadAsNew>Load as new policy</SurgeryPolicy_LoadAsNew>
@@ -78,4 +78,13 @@
     <PrisonerInteraction_Mode_ByGender_Tip>Configure settings separately based on gender only.</PrisonerInteraction_Mode_ByGender_Tip>
     <PrisonerInteraction_Mode_ByRaceAndGender>Race and Gender</PrisonerInteraction_Mode_ByRaceAndGender>
     <PrisonerInteraction_Mode_ByRaceAndGender_Tip>Configure settings separately for each combination of race and gender.</PrisonerInteraction_Mode_ByRaceAndGender_Tip>
+    <PrisonerColumns_Add>Add column...</PrisonerColumns_Add>
+    <PrisonerColumns_ResetLayout>Reset default layout</PrisonerColumns_ResetLayout>
+    <PrisonerColumns_Gender>Gender</PrisonerColumns_Gender>
+    <PrisonerColumns_DragHint>Drag to reorder column</PrisonerColumns_DragHint>
+    <PrisonerColumns_RightClickRemoveHint>Right-click to remove column</PrisonerColumns_RightClickRemoveHint>
+    <DaysImprisoned>Time in prison</DaysImprisoned>
+    <StripDefaultSetting_Label>Strip default setting</StripDefaultSetting_Label>
+    <StripDefaultSettingTooltip>When enabled, newly captured prisoners will automatically be stripped</StripDefaultSettingTooltip>
+    <PrisonerColumns_Pregnant>Pregnant</PrisonerColumns_Pregnant>
 </LanguageData>

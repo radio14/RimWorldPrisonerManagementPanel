@@ -9,9 +9,14 @@ namespace PrisonerManagementPanel.ColumnWorker
     // 汲血
     public class PawnColumnWorker_Bloodfeed : PawnColumnWorker_Checkbox
     {
-        public override int GetMinWidth(PawnTable table) 
+        public override int GetMinWidth(PawnTable table)
         {
-            return Mathf.Max(base.GetMinWidth(table), PawnColumnWorkerUtils.CalculateMinWidth("Bloodfeed", 30));
+            return Mathf.Max(base.GetMinWidth(table), PawnColumnWorkerUtils.CalculateMinWidthForText(def.LabelCap, 30));
+        }
+
+        public override int GetMinHeaderHeight(PawnTable table)
+        {
+            return Mathf.Max(base.GetMinHeaderHeight(table), 65);
         }
         
         public override void DoHeader(Rect rect, PawnTable table)

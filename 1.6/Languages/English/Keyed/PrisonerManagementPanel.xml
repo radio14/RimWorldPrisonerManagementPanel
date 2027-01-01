@@ -78,4 +78,6 @@
     <PrisonerInteraction_Mode_ByGender_Tip>Configure settings separately based on gender only.</PrisonerInteraction_Mode_ByGender_Tip>
     <PrisonerInteraction_Mode_ByRaceAndGender>Race and Gender</PrisonerInteraction_Mode_ByRaceAndGender>
     <PrisonerInteraction_Mode_ByRaceAndGender_Tip>Configure settings separately for each combination of race and gender.</PrisonerInteraction_Mode_ByRaceAndGender_Tip>
+    <StripDefaultSetting_Label>Strip default setting</StripDefaultSetting_Label>
+    <StripDefaultSettingTooltip>When enabled, newly captured prisoners will automatically be stripped</StripDefaultSettingTooltip>
 </LanguageData>

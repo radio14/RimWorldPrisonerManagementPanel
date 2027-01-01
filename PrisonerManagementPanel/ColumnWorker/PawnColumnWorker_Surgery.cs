@@ -79,6 +79,16 @@ namespace PrisonerManagementPanel.ColumnWorker
             };
         }
 
+        public override int Compare(Pawn a, Pawn b)
+        {
+            return string.Compare(GetPolicyLabel(a), GetPolicyLabel(b), StringComparison.Ordinal);
+        }
+
+        private static string GetPolicyLabel(Pawn pawn)
+        {
+            return PawnSurgeryPolicyStorage.Instance?.GetPawnSurgeryPolicy(pawn)?.label ?? string.Empty;
+        }
+
         private void DoAssignSurgeryButtons(Rect rect, Pawn pawn)
         {
             Rect rect1 = rect.ContractedBy(0.0f, 2f);

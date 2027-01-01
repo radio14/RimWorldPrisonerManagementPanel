@@ -79,4 +79,14 @@
     <PrisonerInteraction_Mode_ByGender_Tip>仅按性别分别设置</PrisonerInteraction_Mode_ByGender_Tip>
     <PrisonerInteraction_Mode_ByRaceAndGender>因族因性</PrisonerInteraction_Mode_ByRaceAndGender>
     <PrisonerInteraction_Mode_ByRaceAndGender_Tip>按种族与性别组合分别设置</PrisonerInteraction_Mode_ByRaceAndGender_Tip>
+    <PrisonerColumns_Add>添加列...</PrisonerColumns_Add>
+    <PrisonerColumns_ResetLayout>重置默认布局</PrisonerColumns_ResetLayout>
+    <PrisonerColumns_Gender>性别</PrisonerColumns_Gender>
+    <PrisonerColumns_DragHint>拖拽以调整列顺序</PrisonerColumns_DragHint>
+    <PrisonerColumns_RightClickRemoveHint>右键点击删除此列</PrisonerColumns_RightClickRemoveHint>
+    <DaysImprisoned>在押时长</DaysImprisoned>
+    <StripDefaultSetting_Label>剥光默认设置</StripDefaultSetting_Label>
+    <StripDefaultSettingTooltip>启用后，新捕获的囚犯将自动被剥光装备</StripDefaultSettingTooltip>
+    <PrisonerColumns_Pregnant>怀孕</PrisonerColumns_Pregnant>
+    <PregnantIconDesc>怀孕（{0} / {1}）</PregnantIconDesc>
 </LanguageData>

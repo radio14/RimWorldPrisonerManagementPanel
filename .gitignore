@@ -13,3 +13,6 @@ obj16/
 1.7/Assemblies/*.dll
 1.7/Assemblies/*.pdb
 1.6/Assemblies/*.pdb
+
+# 设计/计划文档（仅本地，不提交远端）
+plan/

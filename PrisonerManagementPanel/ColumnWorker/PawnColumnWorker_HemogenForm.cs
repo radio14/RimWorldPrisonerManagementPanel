@@ -11,9 +11,14 @@ namespace PrisonerManagementPanel.ColumnWorker
     // 收取血原质
     public class PawnColumnWorker_HemogenFarm : PawnColumnWorker_Checkbox
     {
-        public override int GetMinWidth(PawnTable table) 
+        public override int GetMinWidth(PawnTable table)
         {
-            return Mathf.Max(base.GetMinWidth(table), PawnColumnWorkerUtils.CalculateMinWidth("HemogenFarm"));
+            return Mathf.Max(base.GetMinWidth(table), PawnColumnWorkerUtils.CalculateMinWidthForText(def.LabelCap));
+        }
+
+        public override int GetMinHeaderHeight(PawnTable table)
+        {
+            return Mathf.Max(base.GetMinHeaderHeight(table), 65);
         }
         
         public override void DoHeader(Rect rect, PawnTable table)

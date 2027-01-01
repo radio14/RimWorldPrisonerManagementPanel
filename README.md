@@ -48,4 +48,4 @@ A RimWorld mod that adds a dedicated **Prisoners** tab to the main menu, so you 
 
 ## License / 许可
 
-本项目仅供学习与个人使用。RimWorld 及相关素材版权归 Ludeon Studios 所有。
+本项目采用 [MIT License](LICENSE) 开源，详见根目录 `LICENSE` 文件。RimWorld 及相关素材版权归 Ludeon Studios 所有，本许可不授予其权利。

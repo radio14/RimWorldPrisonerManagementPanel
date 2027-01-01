@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/PawnColumnDef[defName = "FoodRestriction"]</xpath>
+        <value>
+            <modExtensions>
+                <li Class="PrisonerManagementPanel.ColumnGroupDefModExtension">
+                    <gapAround>true</gapAround>
+                </li>
+            </modExtensions>
+        </value>
+    </Operation>
+</Patch>

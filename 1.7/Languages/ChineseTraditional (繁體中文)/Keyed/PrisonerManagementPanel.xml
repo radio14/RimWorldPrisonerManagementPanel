@@ -78,4 +78,14 @@
     <PrisonerInteraction_Mode_ByGender_Tip>僅按性別分別設定</PrisonerInteraction_Mode_ByGender_Tip>
     <PrisonerInteraction_Mode_ByRaceAndGender>因族因性</PrisonerInteraction_Mode_ByRaceAndGender>
     <PrisonerInteraction_Mode_ByRaceAndGender_Tip>按物種與性別組合分別設定</PrisonerInteraction_Mode_ByRaceAndGender_Tip>
+    <PrisonerColumns_Add>新增欄位...</PrisonerColumns_Add>
+    <PrisonerColumns_ResetLayout>重置預設版面</PrisonerColumns_ResetLayout>
+    <PrisonerColumns_Gender>性別</PrisonerColumns_Gender>
+    <PrisonerColumns_DragHint>拖曳以調整欄位順序</PrisonerColumns_DragHint>
+    <PrisonerColumns_RightClickRemoveHint>右鍵點擊刪除此欄位</PrisonerColumns_RightClickRemoveHint>
+    <DaysImprisoned>在押時長</DaysImprisoned>
+    <StripDefaultSetting_Label>剝光預設設定</StripDefaultSetting_Label>
+    <StripDefaultSettingTooltip>啟用後，新抓獲的囚犯將自動被剝光裝備</StripDefaultSettingTooltip>
+    <PrisonerColumns_Pregnant>懷孕</PrisonerColumns_Pregnant>
+    <PregnantIconDesc>懷孕（{0} / {1}）</PregnantIconDesc>
 </LanguageData>

@@ -19,6 +19,7 @@ public class PrisonerManagementPanelMod : Mod
     public PrisonerManagementPanelMod(ModContentPack content) : base(content)
     {
         Settings = GetSettings<PrisonerManagementPanelSettings>();
+        Settings?.EnsureColumnsInitialized();
         HarmonyUtils.TryRegisterPatch();
     }
     
@@ -33,6 +34,9 @@ public class PrisonerManagementPanelMod : Mod
         listing.CheckboxLabeled("HemogenFarmDefaultSetting_Label".Translate(), 
                                ref Settings.defaultHemogenFarm, 
                                "HemogenFarmDefaultSettingTooltip".Translate());
+        listing.CheckboxLabeled("StripDefaultSetting_Label".Translate(), 
+                               ref Settings.defaultStrip, 
+                               "StripDefaultSettingTooltip".Translate());
         listing.Gap(12f);
 
         // 全局模板文件路径

@@ -79,4 +79,6 @@
     <PrisonerInteraction_Mode_ByGender_Tip>仅按性别分别设置</PrisonerInteraction_Mode_ByGender_Tip>
     <PrisonerInteraction_Mode_ByRaceAndGender>因族因性</PrisonerInteraction_Mode_ByRaceAndGender>
     <PrisonerInteraction_Mode_ByRaceAndGender_Tip>按种族与性别组合分别设置</PrisonerInteraction_Mode_ByRaceAndGender_Tip>
+    <StripDefaultSetting_Label>剥光默认设置</StripDefaultSetting_Label>
+    <StripDefaultSettingTooltip>启用后，新捕获的囚犯将自动被剥光装备</StripDefaultSettingTooltip>
 </LanguageData>

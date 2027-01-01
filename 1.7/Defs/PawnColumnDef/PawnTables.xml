@@ -75,6 +75,11 @@
         <defName>Strip</defName>
         <label>Strip</label>
         <workerClass>PrisonerManagementPanel.ColumnWorker.PawnColumnWorker_Strip</workerClass>
+        <modExtensions>
+            <li Class="PrisonerManagementPanel.ColumnGroupDefModExtension">
+                <gapAround>true</gapAround>
+            </li>
+        </modExtensions>
         <sortable>true</sortable>
     </PawnColumnDef>
     

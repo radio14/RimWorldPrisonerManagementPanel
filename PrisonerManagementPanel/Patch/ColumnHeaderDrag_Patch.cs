@@ -130,7 +130,7 @@ public static class PrisonerColumnDragState
         Widgets.DrawLineVertical(lineX, first.y, first.height);
         GUI.color = previousColor;
 
-        string label = DefDatabase<PawnColumnDef>.GetNamedSilentFail(_dragDefName)?.label ?? _dragDefName;
+        string label = GetDragLabel(_dragDefName);
         Vector2 mouse = Event.current.mousePosition;
         Rect labelRect = new Rect(
             Mathf.Min(mouse.x + 16f, UI.screenWidth - 220f),
@@ -140,6 +140,38 @@ public static class PrisonerColumnDragState
         Widgets.DrawAltRect(labelRect);
         Text.Font = GameFont.Small;
         Widgets.Label(labelRect.ContractedBy(4f), label);
+    }
+
+    // 拖拽回显用本地化列名：无 label 的列（如原版 Pregnant/Gender）走菜单同款特殊键，表头本身保持原版显示
+    private static string GetDragLabel(string defName)
+    {
+        if (defName == PrisonerManagementPanelSettings.PregnantColumnDefName)
+        {
+            return "PrisonerColumns_Pregnant".Translate();
+        }
+
+        if (defName == "Gender")
+        {
+            return "PrisonerColumns_Gender".Translate();
+        }
+
+        PawnColumnDef def = DefDatabase<PawnColumnDef>.GetNamedSilentFail(defName);
+        if (def == null)
+        {
+            return defName;
+        }
+
+        if (!def.label.NullOrEmpty())
+        {
+            return def.label;
+        }
+
+        if (!def.headerTip.NullOrEmpty())
+        {
+            return def.headerTip;
+        }
+
+        return defName;
     }
 
     private static HeaderInfo GetHeaderAt(Vector2 position)

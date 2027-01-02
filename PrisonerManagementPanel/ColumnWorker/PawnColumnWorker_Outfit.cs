@@ -8,7 +8,7 @@ using RimWorld;
 
 namespace PrisonerManagementPanel.ColumnWorker;
 
-// 囚犯专用着装列
+// 囚犯专用着装方案列。
 public class PawnColumnWorker_Outfit : PawnColumnWorker
 {
     public const int TopAreaHeight = 65;

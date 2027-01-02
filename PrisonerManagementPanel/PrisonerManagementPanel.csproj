@@ -104,6 +104,10 @@
         <Compile Include="Outfit\OutfitTrackerUtils.cs" />
         <Compile Include="Outfit\Dialog_ManageApparelPolicies_Prisoner.cs" />
         <Compile Include="Outfit\OutfitStorage.cs" />
+        <Compile Include="Outfit\Pawn_OutfitChecker.cs" />
+        <Compile Include="Outfit\WorkGiver_DressPrisoner.cs" />
+        <Compile Include="Outfit\JobDriver_UndressPrisoner.cs" />
+        <Compile Include="Outfit\JobDriver_DressPrisoner.cs" />
         <Compile Include="Utils\Pmp_TabDrawer.cs" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>

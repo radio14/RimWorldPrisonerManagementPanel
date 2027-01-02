@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <JobDef>
+        <defName>PMPDressPrisoner</defName>
+        <driverClass>PrisonerManagementPanel.Outfit.JobDriver_DressPrisoner</driverClass>
+        <reportString>dressing TargetA.</reportString>
+    </JobDef>
+</Defs>

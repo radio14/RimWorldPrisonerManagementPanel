@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <WorkGiverDef>
+        <defName>PMPDressPrisoner</defName>
+        <label>dress prisoners</label>
+        <giverClass>PrisonerManagementPanel.Outfit.WorkGiver_DressPrisoner</giverClass>
+        <workType>Warden</workType>
+        <verb>undress prisoner</verb>
+        <gerund>undressing prisoner</gerund>
+        <priorityInType>10</priorityInType>
+        <requiredCapacities>
+            <li>Manipulation</li>
+        </requiredCapacities>
+        <canBeDoneByMechs>false</canBeDoneByMechs>
+    </WorkGiverDef>
+</Defs>

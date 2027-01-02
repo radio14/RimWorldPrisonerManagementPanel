@@ -9,7 +9,6 @@ public static class OutfitTrackerUtils
     public static bool OutfitManagementEnabled =>
         PrisonerManagementPanelMod.Settings?.enableOutfitManagement == true;
 
-    // 给还没有 tracker 的囚犯补挂。
     public static void EnsureOutfitTracker(Pawn pawn)
     {
         if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.outfits != null)

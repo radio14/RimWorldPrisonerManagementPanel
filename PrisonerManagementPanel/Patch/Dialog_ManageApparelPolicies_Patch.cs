@@ -6,7 +6,7 @@ using Verse;
 namespace PrisonerManagementPanel.Patch;
 
 // 齿轮提示在原版 Dialog_ManagePolicies 中写死为 DefaultPolicyTip，子类无法通过普通重写改变。
-// 这里只在囚犯子类窗口处于栈顶时替换该提示键；原版弹窗的殖民者提示不受影响。
+// 囚犯方案窗口在栈时改用囚犯默认提示键，否则改用殖民者默认提示键（文案仅适用对象不同）。
 [HarmonyPatch(typeof(TooltipHandler), nameof(TooltipHandler.TipRegionByKey), new[] { typeof(Rect), typeof(string) })]
 public static class TooltipHandler_TipRegionByKey_Patch
 {

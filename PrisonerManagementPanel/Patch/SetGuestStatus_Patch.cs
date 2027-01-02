@@ -1,6 +1,7 @@
 using HarmonyLib;
 using PrisonerManagementPanel.ColumnWorker;
 using PrisonerManagementPanel.GeneExtraction;
+using PrisonerManagementPanel.Outfit;
 using PrisonerManagementPanel.PrisonerInteraction;
 using PrisonerManagementPanel.Surgery;
 using PrisonerManagementPanel.Utils;
@@ -87,6 +88,12 @@ public static class SetGuestStatus_Patch
 
         // 设置默认互动模式
         PrisonerInteractionSettingStorage.Instance?.SetPrisonerInteractionModeForPawn(pawn);
+
+        // 新囚犯成为囚犯时补上着装记录并套用默认方案（开关关闭时跳过）。
+        if (OutfitTrackerUtils.OutfitManagementEnabled)
+        {
+            OutfitTrackerUtils.EnsureOutfitTracker(pawn);
+        }
 
         // 重置基因提取时间
         GeneExtractionScheduler_CheckInterval.Reset();

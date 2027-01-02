@@ -114,6 +114,14 @@ namespace PrisonerManagementPanel
         public override void PostOpen()
         {
             base.PostOpen();
+            // 打开面板时，给已经在牢里的囚犯补上着装记录；新抓到的囚犯在成为囚犯时处理。
+            if (Outfit.OutfitTrackerUtils.OutfitManagementEnabled)
+            {
+                foreach (Pawn pawn in GetAllPrisoners())
+                {
+                    Outfit.OutfitTrackerUtils.EnsureOutfitTracker(pawn);
+                }
+            }
         }
     }
 

@@ -86,8 +86,10 @@
         <Compile Include="Patch\SetGuestStatus_Patch.cs" />
         <Compile Include="Patch\PawnTable_Columns_Patch.cs" />
         <Compile Include="Patch\ColumnHeaderDrag_Patch.cs" />
+        <Compile Include="Patch\Dialog_ManageApparelPolicies_Patch.cs" />
         <Compile Include="ColumnGroupDefModExtension.cs" />
         <Compile Include="ColumnWorker\PawnColumnWorker_DaysImprisoned.cs" />
+        <Compile Include="ColumnWorker\PawnColumnWorker_Outfit.cs" />
         <Compile Include="PrisonerInteraction\Dialog_ManagePrisonerInteraction.cs" />
         <Compile Include="PrisonerInteraction\PrisonerInteractionSettingStorage.cs" />
         <Compile Include="PrisonerInteraction\PrisonerInteractionSettingMode.cs" />
@@ -110,6 +112,9 @@
         <Compile Include="Utils\PrisonerInteractionUtils.cs" />
         <Compile Include="Utils\RaceUtils.cs" />
         <Compile Include="Utils\HarmonyUtils.cs" />
+        <Compile Include="Outfit\OutfitTrackerUtils.cs" />
+        <Compile Include="Outfit\Dialog_ManageApparelPolicies_Prisoner.cs" />
+        <Compile Include="Outfit\OutfitStorage.cs" />
         <Compile Include="Utils\Pmp_TabDrawer.cs" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>

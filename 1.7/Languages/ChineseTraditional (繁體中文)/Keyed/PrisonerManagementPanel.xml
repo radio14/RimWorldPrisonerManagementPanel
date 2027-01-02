@@ -88,4 +88,15 @@
     <StripDefaultSettingTooltip>啟用後，新抓獲的囚犯將自動被剝光裝備</StripDefaultSettingTooltip>
     <PrisonerColumns_Pregnant>懷孕</PrisonerColumns_Pregnant>
     <PregnantIconDesc>懷孕（{0} / {1}）</PregnantIconDesc>
+    <!-- 著裝管理 -->
+    <OutfitManagementSetting_Label>啟用囚犯著裝管理</OutfitManagementSetting_Label>
+    <OutfitManagementSetting_Tooltip>開啟後可在囚犯面板「新增欄位」選單中新增「著裝」欄位，為每個囚犯指定著裝方案。\n目前版本僅提供方案指定與檢視；獄卒自動換脫衣物將在後續版本加入。</OutfitManagementSetting_Tooltip>
+    <DefaultOutfitSetting_Label>新囚犯預設著裝方案</DefaultOutfitSetting_Label>
+    <DefaultOutfitSetting_FollowVanilla>跟隨原版預設方案</DefaultOutfitSetting_FollowVanilla>
+    <DefaultOutfitSetting_NeedInGame>進入存檔後可選擇方案（目前位於主選單）</DefaultOutfitSetting_NeedInGame>
+    <OutfitNotEnabled_OpenSettings>尚未開啟，點擊設定</OutfitNotEnabled_OpenSettings>
+    <PrisonerOutfitDefaultPolicyTip>將此方案設為新抓獲囚犯的預設著裝方案。</PrisonerOutfitDefaultPolicyTip>
+    <PrisonerOutfitDefaultPolicyTipColonists>將此方案設為新殖民者的預設著裝方案。</PrisonerOutfitDefaultPolicyTipColonists>
+    <PrisonerApparelPolicyTitle>囚犯著裝方案</PrisonerApparelPolicyTitle>
+    <PrisonerApparelPolicyTip>建立和管理方案範本，以控制囚犯可以穿什麼衣物。</PrisonerApparelPolicyTip>
 </LanguageData>

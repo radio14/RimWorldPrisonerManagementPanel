@@ -2,7 +2,6 @@ using PrisonerManagementPanel.Surgery;
 using PrisonerManagementPanel.Utils;
 using Verse;
 using UnityEngine;
-using System.Collections.Generic;
 using RimWorld;
 
 namespace PrisonerManagementPanel;
@@ -34,9 +33,14 @@ public class PrisonerManagementPanelMod : Mod
         listing.CheckboxLabeled("HemogenFarmDefaultSetting_Label".Translate(), 
                                ref Settings.defaultHemogenFarm, 
                                "HemogenFarmDefaultSettingTooltip".Translate());
-        listing.CheckboxLabeled("StripDefaultSetting_Label".Translate(), 
-                               ref Settings.defaultStrip, 
+        listing.CheckboxLabeled("StripDefaultSetting_Label".Translate(),
+                               ref Settings.defaultStrip,
                                "StripDefaultSettingTooltip".Translate());
+#if PMP_1_7
+        listing.CheckboxLabeled("OutfitManagementSetting_Label".Translate(),
+                               ref Settings.enableOutfitManagement,
+                               "OutfitManagementSetting_Tooltip".Translate());
+#endif
         listing.Gap(12f);
 
         // 全局模板文件路径

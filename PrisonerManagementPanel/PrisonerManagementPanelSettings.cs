@@ -11,11 +11,13 @@ public class PrisonerManagementPanelSettings : ModSettings
     public const string LabelColumnDefName = "LabelWithIcon";
     public const string DaysImprisonedColumnDefName = "DaysImprisoned";
     public const string PregnantColumnDefName = "Pregnant";
+    public const string OutfitColumnDefName = "PrisonerOutfit";
 
     private static readonly HashSet<string> DefaultHiddenColumnDefNames = new HashSet<string>
     {
         DaysImprisonedColumnDefName,
-        PregnantColumnDefName
+        PregnantColumnDefName,
+        OutfitColumnDefName
     };
 
     // 汲血默认设置
@@ -26,6 +28,9 @@ public class PrisonerManagementPanelSettings : ModSettings
 
     // 剥光默认设置
     public bool defaultStrip = false;
+
+    // 着装管理总开关。关闭时不给囚犯建着装记录，也不执行任何自动穿脱。
+    public bool enableOutfitManagement = false;
 
     // 全局手术方案模板文件的存储路径（留空使用默认 Config 目录）
     public string templateFilePath = string.Empty;
@@ -48,6 +53,7 @@ public class PrisonerManagementPanelSettings : ModSettings
         Scribe_Values.Look(ref defaultBloodfeed, "defaultBloodfeed", false);
         Scribe_Values.Look(ref defaultHemogenFarm, "defaultHemogenFarm", false);
         Scribe_Values.Look(ref defaultStrip, "defaultStrip", false);
+        Scribe_Values.Look(ref enableOutfitManagement, "enableOutfitManagement", false);
         Scribe_Values.Look(ref templateFilePath, "templateFilePath", string.Empty);
         Scribe_Collections.Look(ref prisonerColumnOrder, "prisonerColumnOrder", LookMode.Value);
         Scribe_Collections.Look(ref prisonerColumnVisible, "prisonerColumnVisible", LookMode.Value, LookMode.Value);

@@ -87,4 +87,15 @@
     <StripDefaultSetting_Label>Strip default setting</StripDefaultSetting_Label>
     <StripDefaultSettingTooltip>When enabled, newly captured prisoners will automatically be stripped</StripDefaultSettingTooltip>
     <PrisonerColumns_Pregnant>Pregnant</PrisonerColumns_Pregnant>
+    <!-- Outfit management -->
+    <OutfitManagementSetting_Label>Enable prisoner outfit management</OutfitManagementSetting_Label>
+    <OutfitManagementSetting_Tooltip>Adds an Outfit column to the prisoner panel via "Add column", letting you assign an outfit policy to each prisoner.\nThis version only provides policy assignment and viewing; warden auto-dressing will come in a later version.</OutfitManagementSetting_Tooltip>
+    <DefaultOutfitSetting_Label>Default outfit for newly captured prisoners</DefaultOutfitSetting_Label>
+    <DefaultOutfitSetting_FollowVanilla>Follow vanilla default outfit</DefaultOutfitSetting_FollowVanilla>
+    <DefaultOutfitSetting_NeedInGame>Load a save to pick a policy (currently on the main menu)</DefaultOutfitSetting_NeedInGame>
+    <OutfitNotEnabled_OpenSettings>Not enabled. Open settings</OutfitNotEnabled_OpenSettings>
+    <PrisonerOutfitDefaultPolicyTip>Make this the default outfit for new prisoners.</PrisonerOutfitDefaultPolicyTip>
+    <PrisonerOutfitDefaultPolicyTipColonists>Make this the default outfit for new colonists.</PrisonerOutfitDefaultPolicyTipColonists>
+    <PrisonerApparelPolicyTitle>Prisoner apparel policies</PrisonerApparelPolicyTitle>
+    <PrisonerApparelPolicyTip>Create and manage templates for controlling what apparel prisoners can wear.</PrisonerApparelPolicyTip>
 </LanguageData>

@@ -94,4 +94,11 @@
         </modExtensions>
         <sortable>true</sortable>
     </PawnColumnDef>
+
+    <PawnColumnDef>
+        <defName>PrisonerOutfit</defName>
+        <label>apparel policy</label>
+        <workerClass>PrisonerManagementPanel.ColumnWorker.PawnColumnWorker_Outfit</workerClass>
+        <sortable>true</sortable>
+    </PawnColumnDef>
 </Defs>

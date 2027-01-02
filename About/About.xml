@@ -8,9 +8,9 @@
         <li>1.6</li>
         <li>1.7</li>
     </supportedVersions>
-    <modVersion>1.4.0</modVersion>
+    <modVersion>1.5.0</modVersion>
     <description>
-        囚犯总览界面， 在主菜单中增加“囚犯”菜单，显示所有囚犯的详细信息。
+        囚犯总览界面：在主菜单增加“囚犯”菜单，集中查看和管理所有囚犯（食物/用药方案、囚犯交互、手术与基因提取方案、着装管理、列布局可配置）。
     </description>
     <modDependencies>
         <li>

@@ -6,7 +6,7 @@ using Verse;
 namespace PrisonerManagementPanel.Patch;
 
 // 齿轮提示在原版 Dialog_ManagePolicies 中写死为 DefaultPolicyTip，子类无法通过普通重写改变。
-// 囚犯方案窗口在栈时改用囚犯默认提示键，否则改用殖民者默认提示键（文案仅适用对象不同）。
+// 仅当调用来自着装方案窗口时改用对应提示键，其他方案窗口（如食物/药品）不改。
 [HarmonyPatch(typeof(TooltipHandler), nameof(TooltipHandler.TipRegionByKey), new[] { typeof(Rect), typeof(string) })]
 public static class TooltipHandler_TipRegionByKey_Patch
 {
@@ -17,7 +17,25 @@ public static class TooltipHandler_TipRegionByKey_Patch
             return;
         }
 
-        bool prisonerContext = Find.WindowStack.WindowOfType<PrisonerManagementPanel.Outfit.Dialog_ManageApparelPolicies_Prisoner>() != null;
-        key = prisonerContext ? "PrisonerOutfitDefaultPolicyTip" : "PrisonerOutfitDefaultPolicyTipColonists";
+        for (int i = Find.WindowStack.Count - 1; i >= 0; i--)
+        {
+            Window window = Find.WindowStack[i];
+            if (window is PrisonerManagementPanel.Outfit.Dialog_ManageApparelPolicies_Prisoner)
+            {
+                key = "PrisonerOutfitDefaultPolicyTip";
+                return;
+            }
+
+            if (window.GetType() == typeof(Dialog_ManageApparelPolicies))
+            {
+                key = "PrisonerOutfitDefaultPolicyTipColonists";
+                return;
+            }
+
+            if (typeof(Dialog_ManagePolicies<>).IsAssignableFrom(window.GetType()))
+            {
+                return;
+            }
+        }
     }
 }

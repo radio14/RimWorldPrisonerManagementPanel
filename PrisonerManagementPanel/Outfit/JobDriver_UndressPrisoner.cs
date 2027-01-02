@@ -23,6 +23,7 @@ public class JobDriver_UndressPrisoner : JobDriver
         Scribe_Values.Look(ref duration, "duration", 0);
     }
 
+    // 预留囚犯和目标储存格：防其他人占用同一格子，任一预留失败则不启动 Job。
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
         if (Prisoner == null || Apparel == null || !Prisoner.Spawned || Prisoner.apparel == null || !Prisoner.apparel.WornApparel.Contains(Apparel))
@@ -30,7 +31,12 @@ public class JobDriver_UndressPrisoner : JobDriver
             return false;
         }
 
-        return pawn.Reserve(Prisoner, job, 1, -1, null, errorOnFailed);
+        if (!pawn.Reserve(Prisoner, job, 1, -1, null, errorOnFailed))
+        {
+            return false;
+        }
+
+        return pawn.Reserve(job.GetTarget(StoreCellInd), job, 1, -1, null, errorOnFailed);
     }
 
     public override void Notify_Starting()
@@ -52,12 +58,14 @@ public class JobDriver_UndressPrisoner : JobDriver
             .FailOn(() => Apparel == null || Prisoner?.apparel == null || !Prisoner.apparel.WornApparel.Contains(Apparel));
 
         yield return Toils_General.Wait(duration)
-            .PlaySustainerOrSound(Apparel.def.apparel.soundRemove)
+            .PlaySustainerOrSound(() => Apparel?.def?.apparel?.soundRemove)
             .WithProgressBarToilDelay(ApparelInd)
             .FailOn(() => Apparel == null || Prisoner?.apparel == null || !Prisoner.apparel.WornApparel.Contains(Apparel));
 
         yield return Toils_General.Do(TransferApparelToCarry);
 
+        // TODO: 原版 PlaceHauledThingInCell 失败时可能重找回囚犯房间的储存格（极端兜底会销毁衣物）；
+        // 自维护放置逻辑成本高，暂沿用原版——预留目标格与 haulMode 已挡住大多数失效路径，之后再评估替换。
         Toil carryToCell = Toils_Haul.CarryHauledThingToCell(StoreCellInd);
         yield return carryToCell;
         yield return Toils_Haul.PlaceHauledThingInCell(StoreCellInd, carryToCell, storageMode: true);
@@ -92,13 +100,19 @@ public class JobDriver_UndressPrisoner : JobDriver
             return;
         }
 
-        if (!Pawn_OutfitChecker.FindStoreCellForRemoved(pawn, item, prisoner, out IntVec3 cell))
+        // 已预留的目标格会被 IsGoodStoreCell 的 CanReserveNew 排除，仍有效时直接复用。
+        IntVec3 cell = job.GetTarget(StoreCellInd).Cell;
+        if (!cell.IsValidStorageFor(pawn.MapHeld, item) || cell.GetRoom(pawn.MapHeld) == prisoner.GetRoom())
         {
-            EndJobWith(JobCondition.Incompletable);
-            return;
+            if (!Pawn_OutfitChecker.FindStoreCellForRemoved(pawn, item, prisoner, out cell))
+            {
+                EndJobWith(JobCondition.Incompletable);
+                return;
+            }
         }
 
         job.targetC = cell;
+        pawn.Reserve(cell, job);
         prisoner.apparel.Remove(item);
         // 刚脱下的衣物未生成在地图上，用单参数版本直接写入携带容器。
         if (!pawn.carryTracker.TryStartCarry(item))

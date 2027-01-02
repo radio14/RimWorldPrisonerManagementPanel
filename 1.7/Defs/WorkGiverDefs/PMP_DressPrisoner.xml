@@ -2,11 +2,11 @@
 <Defs>
     <WorkGiverDef>
         <defName>PMPDressPrisoner</defName>
-        <label>dress prisoners</label>
+        <label>manage prisoner apparel</label>
         <giverClass>PrisonerManagementPanel.Outfit.WorkGiver_DressPrisoner</giverClass>
         <workType>Warden</workType>
-        <verb>undress prisoner</verb>
-        <gerund>undressing prisoner</gerund>
+        <verb>change the outfit of</verb>
+        <gerund>changing the outfit of</gerund>
         <priorityInType>10</priorityInType>
         <requiredCapacities>
             <li>Manipulation</li>

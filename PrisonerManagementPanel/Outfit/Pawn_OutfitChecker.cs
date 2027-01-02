@@ -72,21 +72,71 @@ public static class Pawn_OutfitChecker
             return false;
         }
 
-        // 先按原版库存优先级找格，再排除囚犯所在房间，避免脱下后立刻被囚犯穿回。
-        if (!StoreUtility.TryFindBestBetterStoreCellFor(apparel, warden, warden.MapHeld, StoragePriority.Unstored, Faction.OfPlayer, out IntVec3 best))
-        {
-            return false;
-        }
-
+        // 按库存优先级逐组找格并排除囚犯所在房间，避免脱下后立刻被囚犯穿回。
+        Map map = warden.MapHeld;
         Room prisonerRoom = prisoner.GetRoom();
-        Room bestRoom = best.GetRoom(warden.MapHeld);
-        if (prisonerRoom != null && bestRoom == prisonerRoom)
+        foreach (SlotGroup group in map.haulDestinationManager.AllGroupsListInPriorityOrder)
         {
-            return false;
+            if ((int)group.Settings.Priority <= (int)StoragePriority.Unstored)
+            {
+                break;
+            }
+
+            if ((group.parent is Thing thing && thing.Faction != Faction.OfPlayer) || !group.parent.HaulDestinationEnabled)
+            {
+                continue;
+            }
+
+            if (!StoreUtility.TryFindBestBetterStoreCellForIn(apparel, warden, map, StoragePriority.Unstored, Faction.OfPlayer, group, out IntVec3 best))
+            {
+                continue;
+            }
+
+            if (prisonerRoom == null || best.GetRoom(map) != prisonerRoom)
+            {
+                cell = best;
+                return true;
+            }
+
+            // 该组最佳格在囚犯房间内时，再在本组里找牢房外的可用格。
+            if (TryFindOutsideRoomCellInGroup(group, apparel, warden, prisonerRoom, out cell))
+            {
+                return true;
+            }
         }
 
-        cell = best;
-        return true;
+        return false;
+    }
+
+    private static bool TryFindOutsideRoomCellInGroup(SlotGroup group, Apparel apparel, Pawn warden, Room prisonerRoom, out IntVec3 cell)
+    {
+        cell = IntVec3.Invalid;
+        Map map = warden.MapHeld;
+        IntVec3 origin = apparel.SpawnedOrAnyParentSpawned ? apparel.PositionHeld : warden.PositionHeld;
+        float closestDistSquared = float.MaxValue;
+        foreach (IntVec3 c in group.CellsList)
+        {
+            if (c.GetRoom(map) == prisonerRoom)
+            {
+                continue;
+            }
+
+            float dist = (origin - c).LengthHorizontalSquared;
+            if (dist > closestDistSquared)
+            {
+                continue;
+            }
+
+            if (!StoreUtility.IsGoodStoreCell(c, map, apparel, warden, Faction.OfPlayer))
+            {
+                continue;
+            }
+
+            cell = c;
+            closestDistSquared = dist;
+        }
+
+        return cell.IsValid;
     }
 
     public static bool HasLooseApparelInPrisonRoom(Pawn prisoner)
@@ -137,9 +187,9 @@ public static class Pawn_OutfitChecker
     }
 
     // 按原版顺序评分：先写保暖需求，再算已穿裸分，最后逐个库存候选打分。
-    public static Apparel FindBestCandidate(Pawn prisoner, ApparelPolicy policy, Pawn warden)
+    public static Apparel FindBestCandidate(Pawn prisoner, ApparelPolicy policy, Pawn warden, bool ignoreWardenLimits = false)
     {
-        if (prisoner?.Spawned != true || prisoner.MapHeld == null || policy == null || warden == null)
+        if (prisoner?.Spawned != true || prisoner.MapHeld == null || policy == null || warden == null || prisoner.apparel == null)
         {
             return null;
         }
@@ -172,9 +222,10 @@ public static class Pawn_OutfitChecker
 
         Apparel best = null;
         float bestScore = 0f;
+        var seenApparel = new HashSet<Apparel>();
         foreach (Thing thing in tmpApparelList)
         {
-            if (thing is not Apparel apparel)
+            if (thing is not Apparel apparel || !seenApparel.Add(apparel))
             {
                 continue;
             }
@@ -200,7 +251,12 @@ public static class Pawn_OutfitChecker
                 continue;
             }
 
-            if (!CanWardenCarry(warden, apparel))
+            if (!ignoreWardenLimits && !CanWardenCarry(warden, apparel))
+            {
+                continue;
+            }
+
+            if (GetConflictingWorn(prisoner, apparel).Count > 0)
             {
                 continue;
             }
@@ -212,17 +268,17 @@ public static class Pawn_OutfitChecker
             }
 
             LocalTargetInfo target = apparel;
-            if (apparel.ParentHolder is IApparelSource apparelSource && apparelSource is Thing sourceThing)
+            if (!apparel.Spawned && apparel.ParentHolder is Thing holderThing && holderThing is not Pawn)
             {
-                if (!apparelSource.ApparelSourceEnabled)
+                if (apparel.ParentHolder is IApparelSource apparelSource && !apparelSource.ApparelSourceEnabled)
                 {
                     continue;
                 }
 
-                target = sourceThing;
+                target = holderThing;
             }
 
-            if (!warden.CanReserveAndReach(target, PathEndMode.OnCell, warden.NormalMaxDanger()))
+            if (!ignoreWardenLimits && !warden.CanReserveAndReach(target, PathEndMode.OnCell, warden.NormalMaxDanger()))
             {
                 continue;
             }

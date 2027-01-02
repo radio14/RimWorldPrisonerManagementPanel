@@ -45,13 +45,21 @@ public class PawnColumnWorker_Outfit : PawnColumnWorker
             return;
         }
 
-        if (pawn.outfits == null)
+        OutfitTrackerUtils.EnsureOutfitTracker(pawn);
+        if (pawn.IsQuestLodger())
         {
-            OutfitTrackerUtils.EnsureOutfitTracker(pawn);
-            if (pawn.outfits?.CurrentApparelPolicy == null)
-            {
-                return;
-            }
+            Rect lodgerRect = rect.ContractedBy(0f, 2f);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(lodgerRect, "Unchangeable".Translate().Truncate(lodgerRect.width));
+            TooltipHandler.TipRegionByKey(lodgerRect, "QuestRelated_Outfit");
+            Text.Anchor = TextAnchor.UpperLeft;
+            return;
+        }
+
+        ApparelPolicy policy = pawn.outfits?.CurrentApparelPolicy;
+        if (policy == null)
+        {
+            return;
         }
 
         Rect rect2 = rect.ContractedBy(0f, 2f);
@@ -63,17 +71,7 @@ public class PawnColumnWorker_Outfit : PawnColumnWorker
             rect2.SplitVerticallyWithMargin(out left, out right, 4f);
         }
 
-        if (pawn.IsQuestLodger())
-        {
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(left, "Unchangeable".Translate().Truncate(left.width));
-            TooltipHandler.TipRegionByKey(left, "QuestRelated_Outfit");
-            Text.Anchor = TextAnchor.UpperLeft;
-        }
-        else
-        {
-            Widgets.Dropdown(left, pawn, (Pawn p) => p.outfits.CurrentApparelPolicy, Button_GenerateMenu, pawn.outfits.CurrentApparelPolicy.label.Truncate(left.width), null, pawn.outfits.CurrentApparelPolicy.label, null, null, paintable: true);
-        }
+        Widgets.Dropdown(left, pawn, (Pawn p) => p.outfits.CurrentApparelPolicy, Button_GenerateMenu, policy.label.Truncate(left.width), null, policy.label, null, null, paintable: true);
 
         if (!somethingIsForced)
         {

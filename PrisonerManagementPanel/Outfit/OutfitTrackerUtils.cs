@@ -9,6 +9,7 @@ public static class OutfitTrackerUtils
     public static bool OutfitManagementEnabled =>
         PrisonerManagementPanelMod.Settings?.enableOutfitManagement == true;
 
+    // 给尚无 outfit tracker 的囚犯补挂原版 tracker 并套用 PMP 默认方案；已有 tracker、非囚犯或变异体禁用时跳过。
     public static void EnsureOutfitTracker(Pawn pawn)
     {
         if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.outfits != null)
@@ -16,13 +17,13 @@ public static class OutfitTrackerUtils
             return;
         }
 
-        if (pawn.guest == null || !pawn.IsPrisonerOfColony)
+        if (pawn.guest == null || !pawn.IsPrisonerOfColony || pawn.IsQuestLodger())
         {
             return;
         }
 
-        // 变异体禁用着装时不建 tracker。
-        if (pawn.IsMutant && pawn.mutant.Def.disableApparel)
+        // 变异体禁用着装或方案时不建 tracker。
+        if (pawn.IsMutant && (pawn.mutant.Def.disableApparel || pawn.mutant.Def.disablePolicies))
         {
             return;
         }
@@ -51,7 +52,14 @@ public static class OutfitTrackerUtils
         ApparelPolicy policy = GetDefaultOutfitPolicy();
         if (policy == null)
         {
-            return;
+            OutfitDatabase db = Current.Game?.outfitDatabase;
+            if (db == null)
+            {
+                return;
+            }
+
+            policy = db.DefaultOutfit();
+            SetDefaultOutfitPolicy(policy);
         }
 
         pawn.outfits.CurrentApparelPolicy = policy;

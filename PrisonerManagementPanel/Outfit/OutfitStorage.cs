@@ -34,14 +34,16 @@ public class OutfitStorage : GameComponent
     public ApparelPolicy GetDefaultOutfit()
     {
         OutfitDatabase db = Current.Game?.outfitDatabase;
-        if (db?.AllOutfits == null || db.AllOutfits.Count == 0)
+        if (db == null || db.AllOutfits == null)
         {
-            if (_defaultOutfitId >= 0)
-            {
-                _defaultOutfitId = -1;
-            }
-
             return null;
+        }
+
+        if (db.AllOutfits.Count == 0)
+        {
+            ApparelPolicy created = db.DefaultOutfit();
+            _defaultOutfitId = created.id;
+            return created;
         }
 
         ApparelPolicy existing = _defaultOutfitId >= 0

@@ -14,6 +14,8 @@ public class PrisonerManagementPanelMod : Mod
     // 路径检查缓存
     private string _lastCheckedPath;
     private string _pathProblem;
+
+    private const float CheckboxRowHeight = 36f;
     
     public PrisonerManagementPanelMod(ModContentPack content) : base(content)
     {
@@ -29,17 +31,18 @@ public class PrisonerManagementPanelMod : Mod
         
         listing.CheckboxLabeled("BloodfeedDefaultSetting_Label".Translate(), 
                                ref Settings.defaultBloodfeed, 
-                               "BloodfeedDefaultSettingTooltip".Translate());
+                               "BloodfeedDefaultSettingTooltip".Translate(), CheckboxRowHeight);
         listing.CheckboxLabeled("HemogenFarmDefaultSetting_Label".Translate(), 
                                ref Settings.defaultHemogenFarm, 
-                               "HemogenFarmDefaultSettingTooltip".Translate());
+                               "HemogenFarmDefaultSettingTooltip".Translate(), CheckboxRowHeight);
         listing.CheckboxLabeled("StripDefaultSetting_Label".Translate(),
                                ref Settings.defaultStrip,
-                               "StripDefaultSettingTooltip".Translate());
+                               "StripDefaultSettingTooltip".Translate(), CheckboxRowHeight);
 #if PMP_1_7
         listing.CheckboxLabeled("OutfitManagementSetting_Label".Translate(),
                                ref Settings.enableOutfitManagement,
-                               "OutfitManagementSetting_Tooltip".Translate());
+                               "OutfitManagementSetting_Tooltip".Translate(), CheckboxRowHeight);
+        listing.Label("OutfitManagementSetting_Hint".Translate().Colorize(new Color(1f, 0.75f, 0.25f)));
 #endif
         listing.Gap(12f);
 

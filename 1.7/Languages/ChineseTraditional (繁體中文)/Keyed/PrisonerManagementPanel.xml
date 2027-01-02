@@ -97,5 +97,5 @@
     <PrisonerOutfitDefaultPolicyTipColonists>將此方案設為新殖民者的預設著裝方案。</PrisonerOutfitDefaultPolicyTipColonists>
     <PrisonerApparelPolicyTitle>囚犯著裝方案</PrisonerApparelPolicyTitle>
     <PrisonerApparelPolicyTip>建立和管理方案範本，以控制囚犯可以穿什麼衣物。</PrisonerApparelPolicyTip>
-    <PrisonerOutfitPolicy_Info>在此設定中選擇想要給囚犯穿的著裝方案，應用到對應囚犯身上。\n\n操作說明：\n1. 在囚犯面板的「目前著裝方案」欄位為每個囚犯單獨指派方案\n2. 在模組設定中開啟著裝管理後，獄卒會自動脫下囚犯身上不合規的著裝並送到牢房外庫存，再從庫存中給囚犯穿上合規的著裝；一次只處理一件衣物，脫衣和穿衣都會一件件重複進行，直到穿著合規為止\n\n注意：\n鎖定的著裝不會被脫下。\n與已穿著裝衝突的衣物會被跳過，不會替換合規舊件；沒有牢房外可用儲存格時不會脫衣。\n著裝管理是實驗性功能，如遇問題可在模組設定中關閉。</PrisonerOutfitPolicy_Info>
+    <PrisonerOutfitPolicy_Info>在此設定中選擇想要給囚犯穿的著裝方案，應用到對應囚犯身上。\n\n操作說明：\n1. 在囚犯面板的「目前著裝方案」欄位為每個囚犯單獨指派方案\n2. 在模組設定中開啟著裝管理後，獄卒會自動脫下囚犯身上不合規的著裝並送到牢房外庫存，再從庫存中給囚犯穿上合規的著裝；一次只處理一件衣物，脫衣和穿衣都會一件件重複進行，直到穿著合規為止\n\n注意：\n鎖定的著裝不會被脫下。\n與已穿著裝衝突的衣物會被跳過，不會替換合規舊件；沒有牢房外可用儲存格時不會脫衣。\n使用「任意」方案時，囚犯可能會穿上庫存中評分最高的衣物（包括好裝備），請謹慎選用。\n著裝管理是實驗性功能，如遇問題可在模組設定中關閉。</PrisonerOutfitPolicy_Info>
 </LanguageData>

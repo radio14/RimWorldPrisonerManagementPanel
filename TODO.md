@@ -35,6 +35,15 @@
   - 结论（已定稿）：不干预。离图重置是原版刻意行为（`Pawn.ExitMap` 显式调用 `SetNoInteraction`），PMP 默认仅在抓捕经 `SetGuestStatus` 时 set，回来后由玩家手动或用策略批量重设；不恢复原版状态、不另存副本。曾试的 ExitMap 快照还原、SpawnSetup 重应用默认、清空点重应用默认均已撤销。另：`SetGuestStatus` 后缀已修复重复重申问题——剥光触发派系关系变化时原版会批量重调用（日志栈确认），后缀现与原版早退条件对齐，仅在真正成为囚犯的转换时应用默认。
   - 来源：工坊反馈（抽血在其他地图带回去会默认变成原始方案）+ 本地实测确认。
 
+- [ ] **更新通知信件（版本变更提示）**
+  - 需求：mod 更新后让玩家知道：读取既有存档时以普通级信件（`LetterDefOf.NeutralEvent`）提示已更新至当前版本及要点；首次安装/新建游戏不弹；只有跨过版本线的重要更新才弹，小版本不打扰。
+  - 实现要点：
+    - 存档级 `GameComponent` 记录版本号（随存档保存）：`StartedNewGame` 只写入当前版不弹，`LoadedGame` 时比对；
+    - 存档无记录时用存档头 mod 列表（`ScribeMetaHeaderUtility.loadedModIdsList`）区分：列表含本 mod packageId = 真升级（含 1.4 及更早存档）→ 弹；不含 = 中途装上 → 不弹只记录；
+    - 通知版本线用常量控制（如 `NotifyFromVersion`）：只有当前版达到该线且存档记录低于该线时才弹，弹后记录追平当前版；
+    - 当前版本号取与 About `<modVersion>` 同步的代码常量，两边同步 bump。
+  - 参考：HugsLib Mod Update News（依赖型）、Show Mod Updates（玩家侧工具）；本方案自实现、无新依赖。
+
 ## 待确认问题
 
 - [x] **收容蹒跚怪（Shambler）后囚犯面板异常** —— 已加过滤兜底（2026-12-04）
